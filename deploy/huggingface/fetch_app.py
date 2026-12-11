@@ -12,7 +12,7 @@ import tarfile
 import urllib.request
 from pathlib import Path
 
-REPO = "Nihar335/open-set-plant-disease"
+REPO = "Nihar335/AgroVaidya-open-set"
 FILES = {"stage11/__init__.py", "stage11/server.py", "stage11/engine.py", "stage11/kb.py", "stage11/decision.py",
          "stage11/model.py", "stage11/weather.py", "stage11/static/index.html", "stage11/results/multicrop_eval.json",
          "models/stage11/calibration.json"}

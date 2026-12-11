@@ -4,7 +4,7 @@ Can a plant-disease classifier tell the diseases it has learned from the ones it
 
 This repository has the code, configuration and trained models for that research, along with two applications built on it.
 
-## [Try AgroVaidya in your browser](https://nihar335.github.io/open-set-plant-disease/)
+## [Try AgroVaidya in your browser](https://nihar335.github.io/AgroVaidya-open-set/)
 
 Nothing to install. Your photo is analysed in your browser and is not uploaded. The first diagnosis downloads a 47 MB model, which the browser then keeps for later visits.
 
@@ -15,7 +15,7 @@ Nothing to install. Your photo is analysed in your browser and is not uploaded. 
 | Part | What it does | Runs from a fresh clone? |
 |---|---|---|
 | **Open-set research** (`src/`, `scripts/`, `demo/`) | Classifies a leaf photo and flags possibly unseen diseases | Yes, for inference. Retraining needs the datasets |
-| **AgroVaidya** (`stage11/`) | Web app: from a leaf photo, plant name and state, reports symptoms, a likely disease, confirmation tests and options | Yes, or use the [online version](https://nihar335.github.io/open-set-plant-disease/) |
+| **AgroVaidya** (`stage11/`) | Web app: from a leaf photo, plant name and state, reports symptoms, a likely disease, confirmation tests and options | Yes, or use the [online version](https://nihar335.github.io/AgroVaidya-open-set/) |
 | **AgroVaidya Voice** (`stage10/`) | Local web app with voice input and multiple languages | **No**, see [below](#agrovaidya-voice) |
 
 ## Setup
@@ -24,8 +24,8 @@ You need [Git LFS](https://git-lfs.com) to download the trained models. Tested o
 
 ```bash
 git lfs install
-git clone https://github.com/Nihar335/open-set-plant-disease.git
-cd open-set-plant-disease
+git clone https://github.com/Nihar335/AgroVaidya-open-set.git
+cd AgroVaidya-open-set
 python -m venv .venv
 .venv\Scripts\activate
 pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu121
