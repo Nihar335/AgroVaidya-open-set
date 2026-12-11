@@ -23,7 +23,7 @@ from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[2]
 CACHE = ROOT / "results" / "stage10" / "source_cache"
-UA = "Mozilla/5.0 (research verification; AgroVaidya Stage 10)"
+UA = "Mozilla/5.0 (research verification; AgroVaidya Voice Stage 10)"
 NOTICE = ("Local verification copies of web sources used by the Stage-10 knowledge base. They are kept only so that quoted\n"
           "passages can be re-checked. Copyright remains with the original publishers. Do NOT redistribute these files.\n")
 

@@ -1,4 +1,4 @@
-"""Download only the files LeafScan needs from one pinned commit of the public GitHub repository.
+"""Download only the files AgroVaidya needs from one pinned commit of the public GitHub repository.
 
 Used while the Hugging Face Space is built:  python fetch_app.py <commit> <output_folder>
 Standard library only. The model is checked against its SHA-256, so a changed file stops the build.
@@ -22,7 +22,7 @@ MODEL_SHA256 = "a33b763725f6555d3b6dfa5c26828f298baf5df70f18c04a771514200fbe44ba
 
 
 def download(url: str) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": "leafscan-space-build"})
+    req = urllib.request.Request(url, headers={"User-Agent": "agrovaidya-space-build"})
     with urllib.request.urlopen(req, timeout=300) as r:
         return r.read()
 

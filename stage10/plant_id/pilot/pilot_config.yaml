@@ -1,4 +1,4 @@
-# AgroVaidya Milestone 4 exploratory pilot: acquisition configuration (owner approval 2026-10-14: P1 + P2; P3 conditional, test-only).
+# AgroVaidya Voice Milestone 4 exploratory pilot: acquisition configuration (owner approval 2026-10-14: P1 + P2; P3 conditional, test-only).
 # Images are stored OUTSIDE the frozen research directories, under stage10_local/plant_id_pilot/.
 # No external identification API is used. Nothing here scores any image.
 version: 1

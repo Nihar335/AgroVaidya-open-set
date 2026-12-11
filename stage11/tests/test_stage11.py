@@ -181,3 +181,46 @@ def test_disease_library_endpoint():
     assert sum(d["in_model"] for d in lib) == sum(1 for d in kb.model_classes if d["pathogen_type"] != "none")
     scab = next(d for d in lib if d["key"] == "apple_scab")
     assert scab["in_model"] and scab["symptoms"] and scab["tests"] and scab["crop"] == "apple"
+
+
+def test_farm_data_is_consistent():
+    """farm.yaml (Crop advisor, Farm calendar, Market & schemes) only refers to things that exist."""
+    from stage11.kb import load_farm
+    from stage11.server import app
+    kb = load_kb()
+    farm = app.test_client().get("/api/farm").get_json()
+    assert farm == load_farm()
+    states = [s["name"] for s in kb.states]
+    placed = [s for members in farm["regions"].values() for s in members]
+    assert sorted(placed) == sorted(states), "every state or UT belongs to exactly one region"
+    seasons = {s["id"] for s in farm["seasons"]}
+    soils = {s["id"] for s in farm["soils"]}
+    msp = {p["key"] for s in farm["msp"] for p in s["prices"]}
+    library_crops = {d["crop"] for d in kb.diseases}
+    kinds = {"prep", "sow", "water", "nutrient", "weed", "watch", "harvest"}
+    for c in farm["crops"]:
+        assert set(c["seasons"]) <= seasons and set(c["soils"]) <= soils, c["key"]
+        assert set(c["states"]) <= set(states), c["key"]
+        for season, only in (c.get("season_states") or {}).items():
+            assert season in c["seasons"] and set(only) <= set(states), c["key"]
+            # the advisor treats `states` as "a main crop here", so a state grown in a season must be in it too
+            assert set(only) <= set(c["states"]), (c["key"], season, set(only) - set(c["states"]))
+        assert set(c["sow"]) == set(c["seasons"]), c["key"]
+        for by_region in c["sow"].values():
+            assert "default" in by_region and set(by_region) <= set(farm["regions"]) | {"default"}, c["key"]
+            assert all(1 <= m <= 12 and 1 <= d <= 31 for m, d in by_region.values()), c["key"]
+        assert c["library"] is None or c["library"] in library_crops, c["key"]
+        assert c["msp"] is None or c["msp"] in msp, c["key"]
+        assert c["water"] in {"low", "medium", "high"} and c["days"][0] <= c["days"][1], c["key"]
+        assert {s["kind"] for s in c["stages"]} <= kinds and any(s["kind"] == "harvest" for s in c["stages"]), c["key"]
+    for s in farm["schemes"]:
+        assert s["need"] in {"income", "insurance", "credit", "irrigation", "selling", "soil", "pension"}
+        assert s["url"] is None or s["url"].startswith("https://")
+    assert farm["resources"]["national"]["helpline"]
+
+
+def test_farm_tools_are_wired_into_the_page():
+    html = (ROOT / "stage11/static/index.html").read_text(encoding="utf-8")
+    for view in ("advisor", "calendar", "market"):
+        assert f'<section id="{view}" class="page-sec">' in html and f'href="#{view}"' in html and f"{view}: \"wind\"" in html
+    assert 'path === "/api/farm"' in (ROOT / "webapp/api.js").read_text(encoding="utf-8")

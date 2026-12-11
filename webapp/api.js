@@ -1,4 +1,4 @@
-/* LeafScan browser version: answers the page's /api/ requests in the browser instead of on a server.
+/* AgroVaidya browser version: answers the page's /api/ requests in the browser instead of on a server.
  * The page itself (stage11/static/index.html) is unchanged apart from where its text comes from.
  */
 (function () {
@@ -96,9 +96,10 @@
     if (path === "/api/meta") return json(kb.meta({ hosted: true, privacy_note: PRIVACY_NOTE, privacy_how: PRIVACY_HOW }));
     if (path === "/api/diseases") return json(kb.diseaseLibrary());
     if (path === "/api/coverage") return json(kb.coverageList());
+    if (path === "/api/farm") return json(Object.assign({}, kb.farm, { resources: kb.resources }));
     if (path === "/api/plant") return json(kb.plantLookup(u.searchParams.get("q") || ""));
     return json({ error: "Not found" }, 404);
   };
 
-  window.LeafScanTest = { call }; // used by webapp/tests/compare.html
+  window.AgroVaidyaTest = { call }; // used by webapp/tests/compare.html
 })();

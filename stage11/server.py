@@ -4,7 +4,7 @@ Run:  python -m stage11.server        (http://127.0.0.1:8770, PORT env var overr
 Photos are processed in memory and never stored or sent anywhere. Only the place name (optional) and the
 coordinates of the place or state capital are sent to the Open-Meteo geocoding and weather APIs.
 
-Public hosting: set LEAFSCAN_PUBLIC=1 (see deploy/huggingface). This turns on the request limits below and makes the
+Public hosting: set AGROVAIDYA_PUBLIC=1 (see deploy/huggingface). This turns on the request limits below and makes the
 page state that photos go to an online server. HOST sets the listening address (default 127.0.0.1).
 """
 from __future__ import annotations
@@ -19,7 +19,7 @@ from pathlib import Path
 from flask import Flask, jsonify, request, send_from_directory
 
 from stage11.decision import THRESHOLD
-from stage11.kb import load_kb
+from stage11.kb import load_farm, load_kb
 
 STATIC = Path(__file__).resolve().parent / "static"
 app = Flask(__name__, static_folder=None)
@@ -27,7 +27,7 @@ app.config["MAX_CONTENT_LENGTH"] = 15 * 1024 * 1024
 app.json.sort_keys = False  # keep the report fields in the required order
 _engine = None
 
-PUBLIC = os.environ.get("LEAFSCAN_PUBLIC") == "1"
+PUBLIC = "1" in (os.environ.get("AGROVAIDYA_PUBLIC"), os.environ.get("LEAFSCAN_PUBLIC"))  # old name still accepted
 PER_VISITOR = (20, 600)    # at most 20 diagnoses per visitor in 10 minutes
 ALL_VISITORS = (300, 3600)  # at most 300 diagnoses in an hour, across everyone
 MAX_RUNNING = 2            # diagnoses running at once
@@ -128,6 +128,13 @@ def coverage():
             "healthy": bool(cov["healthy"]),
         })
     return jsonify(out)
+
+
+@app.get("/api/farm")
+def farm():
+    """Crop advisor, farm calendar and market & schemes data. The page does the matching, so the browser version
+    behaves the same."""
+    return jsonify(load_farm())
 
 
 @app.get("/api/plant")

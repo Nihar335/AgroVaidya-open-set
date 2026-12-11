@@ -1,4 +1,4 @@
-# AgroVaidya farmer-facing app (Milestone 5)
+# AgroVaidya Voice farmer-facing app (Milestone 5)
 
 This is a local web app that turns the verified Stage-10 backend into a usable plant-health assistant:
 - the plant-name workflow;
@@ -91,7 +91,7 @@ Then open http://127.0.0.1:8765.
 
 ## Privacy (what the implementation actually does)
 
-- **Photos stay in memory.** Uploaded photos are processed in memory and are not written to disk by AgroVaidya. Werkzeug's default temporary-file spooling is replaced with in-memory buffers, and a test fails if a temporary file is created. Nothing is stored between requests.
+- **Photos stay in memory.** Uploaded photos are processed in memory and are not written to disk by AgroVaidya Voice. Werkzeug's default temporary-file spooling is replaced with in-memory buffers, and a test fails if a temporary file is created. Nothing is stored between requests.
 - **No outside services.** The page loads nothing from the internet (Content-Security-Policy `'self'`; a test checks for external URLs). The server calls no outside service.
 - **Browser side.** The case is kept in the tab's memory only; there is no localStorage, sessionStorage or cookies (test). Reloading clears it.
 - **Camera.** It is requested only when the user presses "Take photo"; every track stops on Cancel, Use, leaving the photo step, hiding the tab or closing the page. Only one frame is grabbed, in memory.

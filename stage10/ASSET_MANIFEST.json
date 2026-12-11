@@ -1,5 +1,5 @@
 {
-  "description": "Stage-10 (AgroVaidya) asset manifest. The Stage 1-9 inventory results/final/final_state_inventory.json remains authoritative for the frozen research artifacts.",
+  "description": "Stage-10 (AgroVaidya Voice) asset manifest. The Stage 1-9 inventory results/final/final_state_inventory.json remains authoritative for the frozen research artifacts.",
   "updated_utc": "2026-10-15T16:04:09+00:00",
   "protected_stage9_files": {
     "models/contrastive/linear_head.npz": "7a9fbe86958114c6bfff0eef439b688fd68e4d24a3846d946e61238509100a4b",

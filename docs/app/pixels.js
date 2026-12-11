@@ -1,4 +1,4 @@
-/* LeafScan browser version: image preparation and heat map, matching the Python pipeline.
+/* AgroVaidya browser version: image preparation and heat map, matching the Python pipeline.
  *   Resize(256) with Pillow's bilinear filter, CenterCrop(224), ToTensor, Normalize  (stage11/model.py EVAL_TF)
  *   heat map: cv2 cubic resize of the 7x7 map, JET colours, 0.55 photo + 0.45 colour  (stage11/engine.py _gradcam)
  * No browser APIs here: it also runs under Node for the tests.

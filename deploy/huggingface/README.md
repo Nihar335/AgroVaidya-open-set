@@ -1,5 +1,5 @@
 ---
-title: LeafScan
+title: AgroVaidya
 emoji: 🍃
 colorFrom: green
 colorTo: green
@@ -9,9 +9,9 @@ pinned: false
 short_description: Research demo that reads plant disease signs from a leaf photo
 ---
 
-# LeafScan
+# AgroVaidya
 
-Upload a leaf photo, enter the plant name and choose your state. LeafScan reports visible symptoms, a likely disease, tests to confirm it, and options to discuss with an expert.
+Upload a leaf photo, enter the plant name and choose your state. AgroVaidya reports visible symptoms, a likely disease, tests to confirm it, and options to discuss with an expert.
 
 **This is a research demo, not a diagnostic service.** Results can be wrong, and the disease and treatment information hasn't been reviewed by an expert. Check with an agricultural expert before treating a crop.
 

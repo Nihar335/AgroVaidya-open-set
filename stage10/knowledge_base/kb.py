@@ -1,4 +1,4 @@
-"""Load and validate the AgroVaidya knowledge base (stage10/knowledge_base/data/*.yaml).
+"""Load and validate the AgroVaidya Voice knowledge base (stage10/knowledge_base/data/*.yaml).
 
 `load_kb()` returns a validated `KnowledgeBase`; `integrity_errors(raw)` lists every problem found. Checks:
   * JSON-Schema validation of every record (kb_records.schema.json);

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://agrovaidya.invalid/stage10/schemas/plant_health_report.schema.json",
-  "title": "AgroVaidya plant health report (structured, authoritative object; prose and PDF are rendered from it)",
+  "title": "AgroVaidya Voice plant health report (structured, authoritative object; prose and PDF are rendered from it)",
   "type": "object",
   "required": ["schema_version", "report_id", "created_at", "report_type", "language", "region", "image_metadata", "plant_identity",
                "model_prediction", "osr_status", "visible_symptoms", "candidate_diagnoses", "differential_diagnosis",

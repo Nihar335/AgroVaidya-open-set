@@ -1,4 +1,4 @@
-/* LeafScan browser version: runs off the main thread so the page stays responsive.
+/* AgroVaidya browser version: runs off the main thread so the page stays responsive.
  * The photo is read and analysed here, in the visitor's browser, and is never uploaded.
  * Only the place name and coordinates leave the browser, to the Open-Meteo weather service.
  */

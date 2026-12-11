@@ -1,4 +1,4 @@
-"""AgroVaidya deterministic report engine (Stage 10, Milestone 3).
+"""AgroVaidya Voice deterministic report engine (Stage 10, Milestone 3).
 
 build_report(request) -> ReportResult(report, evidence_trace)
 
@@ -226,7 +226,7 @@ class _Builder:
         elif self.confirmed:
             common = self.L(r.plant_name)
             level = "crop_common_name"
-            stmts.append(self.L(f"'{r.plant_name}' is not in the AgroVaidya knowledge base, so no taxonomy is given for it."))
+            stmts.append(self.L(f"'{r.plant_name}' is not in the AgroVaidya Voice knowledge base, so no taxonomy is given for it."))
         else:
             common = self.T("plant_unidentified")
             level = "not_assessable"

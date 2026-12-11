@@ -1,4 +1,4 @@
-# Stage 11 — LeafScan: automatic symptom detection and disease prediction
+# Stage 11 — AgroVaidya: automatic symptom detection and disease prediction
 
 The user gives a **leaf photo**, the **plant name** and the **state**, plus an optional district, city or village.
 Nothing else is asked.

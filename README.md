@@ -4,7 +4,7 @@ Can a plant-disease classifier tell the diseases it has learned from the ones it
 
 This repository has the code, configuration and trained models for that research, along with two applications built on it.
 
-## [Try LeafScan in your browser](https://nihar335.github.io/open-set-plant-disease/)
+## [Try AgroVaidya in your browser](https://nihar335.github.io/open-set-plant-disease/)
 
 Nothing to install. Your photo is analysed in your browser and is not uploaded. The first diagnosis downloads a 47 MB model, which the browser then keeps for later visits.
 
@@ -15,8 +15,8 @@ Nothing to install. Your photo is analysed in your browser and is not uploaded. 
 | Part | What it does | Runs from a fresh clone? |
 |---|---|---|
 | **Open-set research** (`src/`, `scripts/`, `demo/`) | Classifies a leaf photo and flags possibly unseen diseases | Yes, for inference. Retraining needs the datasets |
-| **LeafScan** (`stage11/`) | Web app: from a leaf photo, plant name and state, reports symptoms, a likely disease, confirmation tests and options | Yes, or use the [online version](https://nihar335.github.io/open-set-plant-disease/) |
-| **AgroVaidya** (`stage10/`) | Local web app with voice input and multiple languages | **No**, see [below](#agrovaidya) |
+| **AgroVaidya** (`stage11/`) | Web app: from a leaf photo, plant name and state, reports symptoms, a likely disease, confirmation tests and options | Yes, or use the [online version](https://nihar335.github.io/open-set-plant-disease/) |
+| **AgroVaidya Voice** (`stage10/`) | Local web app with voice input and multiple languages | **No**, see [below](#agrovaidya-voice) |
 
 ## Setup
 
@@ -35,7 +35,7 @@ pip install flask
 
 ## Run it
 
-**LeafScan**, at http://127.0.0.1:8770 (set the `PORT` environment variable to change the port):
+**AgroVaidya**, at http://127.0.0.1:8770 (set the `PORT` environment variable to change the port):
 
 ```bash
 python -m stage11.server
@@ -72,7 +72,7 @@ streamlit run demo/app.py
 - Grape Esca remains largely undetected: the best detector finds 22.6% of it.
 - The detectors mostly respond to field photos as such, not to disease novelty. On PlantDoc field photos, the best AUROC is 0.6831.
 
-**LeafScan: ResNet-50 with 43 classes across 14 crops, with the crop given.**
+**AgroVaidya: ResNet-50 with 43 classes across 14 crops, with the crop given.**
 
 | | Lab (PlantVillage, n=5,524) | Field (PlantDoc, n=225) | Apple field (n=1,919) |
 |---|---:|---:|---:|
@@ -93,9 +93,9 @@ scripts/              one script per research stage, plus predict.py
 demo/                 Streamlit research demo
 tests/                research tests
 results/              only the saved thresholds and values that the code loads
-stage10/              AgroVaidya app, knowledge base, report engine and plant-name workflow
-stage11/              LeafScan app, model, decision rule, disease data and tests
-webapp/               source of the browser version of LeafScan, and its tests
+stage10/              AgroVaidya Voice app, knowledge base, report engine and plant-name workflow
+stage11/              AgroVaidya app, model, decision rule, disease data and tests
+webapp/               source of the browser version of AgroVaidya, and its tests
 docs/                 the built browser version, served by GitHub Pages
 deploy/huggingface/   setup for hosting the server version on a paid Hugging Face Space
 ```
@@ -117,11 +117,11 @@ python -m src.data.check_leakage
 
 Then run the stage scripts in `scripts/`, starting with `train_baseline.py`. The training scripts refuse to overwrite existing weights, so move `models/baseline/` and `models/contrastive/` aside first.
 
-LeafScan's training scripts are `stage11/import_extra.py`, `data_index.py`, `train.py` and `evaluate.py`. They also need the AppleLeaf9 and Kashmir apple datasets (from Hugging Face, Project-AgML) in `stage11_local/`, and no script downloads those.
+AgroVaidya's training scripts are `stage11/import_extra.py`, `data_index.py`, `train.py` and `evaluate.py`. They also need the AppleLeaf9 and Kashmir apple datasets (from Hugging Face, Project-AgML) in `stage11_local/`, and no script downloads those.
 
-## Browser version of LeafScan
+## Browser version of AgroVaidya
 
-The online version runs the same model with [ONNX Runtime Web](https://onnxruntime.ai), and `webapp/` is a JavaScript port of LeafScan's decision rule, report and image preparation. There's no server, so the only outside calls are to the Open-Meteo weather service. It differs from the server version in two ways:
+The online version runs the same model with [ONNX Runtime Web](https://onnxruntime.ai), and `webapp/` is a JavaScript port of AgroVaidya's decision rule, report and image preparation. There's no server, so the only outside calls are to the Open-Meteo weather service. It differs from the server version in two ways:
 
 - Model weights are stored in half precision to halve the download. Scores can differ slightly, so a shown percentage may differ by a point. On 129 validation photos, the verdict and the ranked candidates matched the PyTorch app every time.
 - Photos are decoded by the browser, so results can differ very slightly from the Python decoder.
@@ -131,15 +131,15 @@ It has been tested in Chromium-based browsers on a desktop, including at phone w
 To rebuild it after changing the app (`pip install onnx==1.17.0 onnxruntime==1.20.1`, and download the `onnxruntime-web@1.20.1` npm package):
 
 ```bash
-python -P webapp/export_onnx.py path/to/leafscan.onnx
-python -P webapp/build_site.py path/to/leafscan.onnx path/to/onnxruntime-web/package
+python -P webapp/export_onnx.py path/to/agrovaidya.onnx
+python -P webapp/build_site.py path/to/agrovaidya.onnx path/to/onnxruntime-web/package
 ```
 
 `webapp/tests/` compares the port with the Python engine. It generates expected results with `make_fixtures.py`, then checks them with `core.test.js`.
 
-## AgroVaidya
+## AgroVaidya Voice
 
-AgroVaidya won't start from a clone. Its knowledge base checks each source against saved copies of third-party web pages, and those copies aren't redistributed. It stops with a `verification cache missing` error until they exist in `results/stage10/source_cache/`. `stage10/tools/fetch_source.py` is the script that creates them, but this hasn't been tested from a clone. Voice input also needs local speech models, which aren't included.
+AgroVaidya Voice won't start from a clone. Its knowledge base checks each source against saved copies of third-party web pages, and those copies aren't redistributed. It stops with a `verification cache missing` error until they exist in `results/stage10/source_cache/`. `stage10/tools/fetch_source.py` is the script that creates them, but this hasn't been tested from a clone. Voice input also needs local speech models, which aren't included.
 
 ## Tests
 
@@ -147,14 +147,14 @@ AgroVaidya won't start from a clone. Its knowledge base checks each source again
 python -m pytest tests stage11/tests -q
 ```
 
-Without the datasets, some of these tests fail with missing-file errors. The Stage 10 tests can't run from a clone, for the reason [above](#agrovaidya), and some of them check records that aren't published.
+Without the datasets, some of these tests fail with missing-file errors. The Stage 10 tests can't run from a clone, for the reason [above](#agrovaidya-voice), and some of them check records that aren't published.
 
 ## Limitations
 
 - **Narrow data:** PlantVillage is single-leaf, lab-style imagery, and only 5 hard unseen diseases were studied.
 - **One seed, one split:** possible remaining same-leaf similarity may inflate known-class scores.
-- **Weak symptom labels:** LeafScan's symptom labels come from each disease's profile, not from marking symptoms on each photo.
-- **Plants outside the model:** for plants with no training photos, LeafScan only matches symptoms against its data and never gives a confirmed result.
+- **Weak symptom labels:** AgroVaidya's symptom labels come from each disease's profile, not from marking symptoms on each photo.
+- **Plants outside the model:** for plants with no training photos, AgroVaidya only matches symptoms against its data and never gives a confirmed result.
 - **No doses:** chemical options list active ingredients only.
 
 ## Data sources

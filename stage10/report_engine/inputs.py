@@ -1,4 +1,4 @@
-"""Structured, validated inputs for the AgroVaidya report engine.
+"""Structured, validated inputs for the AgroVaidya Voice report engine.
 
 The engine never accepts free-form claims. Every input is one of:
   * a plant name typed by the user (resolved against the knowledge base; otherwise echoed as an unrecognised name);

@@ -157,7 +157,7 @@ def resolve_plant_name(text, kb) -> dict:
                         "or continue with your own name (it will not be matched to a plant in the knowledge base).",
                         [plant_option(kb, p) for p in sorted(cand)][:MAX_SUGGESTIONS])
     return _clarify("unknown", clean,
-                    f"'{clean}' is not in the AgroVaidya knowledge base. You can type it again, choose from the list, say you do "
+                    f"'{clean}' is not in the AgroVaidya Voice knowledge base. You can type it again, choose from the list, say you do "
                     "not know the name, or continue with this name: you will get general guidance and advice to consult an expert, "
                     "but no plant-specific disease assessment.")
 

@@ -1,4 +1,4 @@
-"""AgroVaidya farmer-facing application: local Flask API + static web app (Milestone 5).
+"""AgroVaidya Voice farmer-facing application: local Flask API + static web app (Milestone 5).
 
   python -m stage10.app.server                      # http://127.0.0.1:8765  (AGROVAIDYA_HOST / AGROVAIDYA_PORT override)
 
@@ -424,7 +424,7 @@ def main():
     host = os.environ.get("AGROVAIDYA_HOST", "127.0.0.1")
     port = int(os.environ.get("AGROVAIDYA_PORT") or os.environ.get("PORT") or "8765")     # PORT: set by preview tools
     app = create_app()
-    print(f"AgroVaidya running at http://{host}:{port}  (local only; press Ctrl+C to stop)")
+    print(f"AgroVaidya Voice running at http://{host}:{port}  (local only; press Ctrl+C to stop)")
     app.run(host=host, port=port, debug=False, threaded=True)
 
 

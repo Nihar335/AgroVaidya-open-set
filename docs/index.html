@@ -4,7 +4,7 @@
 <script src="app/api.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LeafScan Diagnosis</title>
+<title>AgroVaidya · Plant Doctor</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f7d32'/%3E%3Cpath d='M9 23c0-9 6-14 15-14 0 9-5 15-14 15' fill='%23fff'/%3E%3C/svg%3E">
 <style>
 :root {
@@ -41,14 +41,13 @@
   --rainbow: linear-gradient(110deg, #16a34a, #0d9488 25%, #2563eb 50%, #7c3aed 75%, #db2777);
   --shadow: 0 1px 2px rgba(37, 99, 235, .06), 0 8px 28px rgba(76, 29, 149, .08);
 }
-[data-theme="light"] body {
+[data-theme="light"] body::before {
   background:
     radial-gradient(900px 520px at 0% 0%, #d1fae5 0%, transparent 60%),
     radial-gradient(800px 520px at 100% 4%, #dbeafe 0%, transparent 60%),
     radial-gradient(700px 600px at 85% 55%, #ede9fe 0%, transparent 60%),
     radial-gradient(800px 600px at 5% 90%, #ffedd5 0%, transparent 60%),
     var(--bg);
-  background-attachment: fixed;
 }
 [data-theme="light"] .topbar { background: rgba(255, 255, 255, .72); border-bottom: 0; box-shadow: 0 1px 0 #e0e7ff; }
 [data-theme="light"] .topbar::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--rainbow); }
@@ -102,14 +101,13 @@
   --rainbow: linear-gradient(110deg, #4ade80, #2dd4bf 25%, #60a5fa 50%, #a78bfa 75%, #f472b6);
   --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 30px rgba(0, 0, 0, .35);
 }
-[data-theme="dark"] body {
+[data-theme="dark"] body::before {
   background:
     radial-gradient(900px 520px at 0% 0%, rgba(16, 185, 129, .20) 0%, transparent 60%),
     radial-gradient(800px 520px at 100% 4%, rgba(59, 130, 246, .20) 0%, transparent 60%),
     radial-gradient(700px 600px at 85% 55%, rgba(139, 92, 246, .18) 0%, transparent 60%),
     radial-gradient(800px 600px at 5% 90%, rgba(236, 72, 153, .12) 0%, transparent 60%),
     var(--bg);
-  background-attachment: fixed;
 }
 [data-theme="dark"] .topbar { background: rgba(11, 16, 32, .72); border-bottom: 0; }
 [data-theme="dark"] .topbar::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--rainbow);
@@ -159,6 +157,8 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+/* the page's colour wash sits on its own fixed layer, so scrolling moves the content over it without repainting it */
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
 body { margin: 0; background: var(--bg); color: var(--ink);
   font: 15px/1.55 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
 .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
@@ -169,7 +169,6 @@ body { margin: 0; background: var(--bg); color: var(--ink);
 .topbar .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; letter-spacing: -.01em; }
 .brand svg { width: 32px; height: 32px; }
-.brand small { font-weight: 500; color: var(--muted); font-size: 13px; margin-left: 4px; }
 .iconbtn { width: 38px; height: 38px; border-radius: 10px; padding: 0; display: grid; place-items: center; }
 .iconbtn svg { width: 18px; height: 18px; }
 
@@ -362,6 +361,7 @@ input[type=search]:focus { outline: none; border-color: var(--accent); box-shado
 
 /* about */
 .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; }
+.about-grid > *, .grid2 > *, .mkt-grid > *, .form > * { min-width: 0; } /* let wide tables scroll inside their column instead of widening it */
 @media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; } }
 table.metrics td:not(:first-child), table.metrics th:not(:first-child) { text-align: right; }
 table.metrics td { padding: 10px 8px; font-size: 14px; }
@@ -502,8 +502,8 @@ body { overflow-x: clip; }
 @media (max-width: 420px) { .chip.c3 { left: 44%; } }
 
 /* 3D tilt with glare, driven by the pointer (see tilt() in the script) */
-[data-tilt] { transform-style: preserve-3d; will-change: transform; transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s; position: relative; }
-[data-tilt].tilting { transition: transform .08s linear, box-shadow .2s; box-shadow: 0 24px 50px rgba(20, 50, 20, .18); }
+[data-tilt] { transform-style: preserve-3d; transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s; position: relative; }
+[data-tilt].tilting { will-change: transform; transition: transform .08s linear, box-shadow .2s; box-shadow: 0 24px 50px rgba(20, 50, 20, .18); }
 [data-tilt]::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
   background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, .35), transparent 55%); mix-blend-mode: soft-light; }
 [data-tilt].tilting::after { opacity: 1; }
@@ -515,6 +515,16 @@ body { overflow-x: clip; }
 .loader3d { width: 54px; height: 70px; perspective: 400px; flex: none; }
 .loader3d svg { width: 100%; height: 100%; animation: spinY 1.6s cubic-bezier(.5, 0, .5, 1) infinite; filter: drop-shadow(0 8px 8px rgba(20, 60, 20, .25)); }
 @keyframes spinY { to { transform: rotateY(360deg); } }
+/* the hero scene stops animating while it is scrolled out of view */
+.scene.paused * { animation-play-state: paused !important; }
+/* lite: set when this device draws frames too slowly (e.g. no graphics acceleration). Keeps the look, drops the continuous motion and blur. */
+html.lite .leaf-body, html.lite .scan, html.lite .target, html.lite .chip, html.lite .shadow, html.lite .chip .dot,
+  html.lite .next-cue svg, html.lite .leaf-trail { animation: none !important; }
+html.lite .leaf-body { transform: translateZ(40px) rotateY(-12deg) rotateX(6deg) rotateZ(-8deg); }
+html.lite .target { opacity: 1; } html.lite .scan { top: 40%; }
+html.lite .topbar { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--bg); }
+html.lite .leaf-trail { display: none; }
+html.lite :is(.dz, .card, .how) { box-shadow: none; }   /* soft shadows are costly to redraw while scrolling */
 @media (prefers-reduced-motion: reduce) {
   .leaf-body, .scan, .target, .chip, .shadow, .loader3d svg, .chip .dot { animation: none !important; }
   .leaf-body { transform: translateZ(40px) rotateY(-12deg) rotateX(6deg) rotateZ(-8deg); }
@@ -564,7 +574,7 @@ input[type=text], select { width: 100%; padding: 11px 13px; border-radius: 10px;
   background: var(--bg); color: var(--ink); font: inherit; transition: border-color .15s, box-shadow .15s; }
 input[type=text]:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 .field { margin-bottom: 12px; }
-.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.row2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; } /* side by side only when both fields fit */
 @media (max-width: 520px) { .row2 { grid-template-columns: 1fr; } }
 .hint { color: var(--muted); font-size: 13px; margin-top: 5px; }
 .hint.ok { color: var(--accent); }
@@ -572,7 +582,6 @@ input[type=text]:focus, select:focus { outline: none; border-color: var(--accent
 .btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
 .btns button { flex: 1; }
 .card-head .btns button { flex: none; white-space: nowrap; }
-@media (max-width: 480px) { .brand small { display: none; } }
 button { font: inherit; border-radius: 10px; padding: 10px 16px; border: 1px solid var(--line); background: var(--card);
   color: var(--ink); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   transition: background .15s, border-color .15s, transform .05s; }
@@ -584,6 +593,12 @@ button.primary { background: var(--accent); color: var(--accent-ink); border-col
 button.primary:hover { filter: brightness(1.07); }
 button.small { padding: 6px 12px; font-size: 13px; }
 button:disabled { opacity: .65; cursor: wait; }
+/* touch screens: 16px fields stop iPhones zooming the page on focus; small buttons get a finger-sized target */
+@media (pointer: coarse) {
+  input, select, textarea { font-size: 16px; }
+  button.small { min-height: 40px; }
+  a, button, select, input, label { -webkit-tap-highlight-color: transparent; }
+}
 .err { color: var(--bad); margin-top: 10px; min-height: 1px; font-weight: 600; }
 .err:empty { display: none; }
 .privacy { font-size: 12px; color: var(--muted); margin-top: 10px; text-align: center; }
@@ -736,6 +751,79 @@ button.primary:not(:disabled):hover::before { animation: sheen .9s ease; }
   .leaf-trail svg { animation: none !important; }
   button:not(:disabled):hover, .pills span:hover, .hist:hover { transform: none; }
 }
+/* farm tools: nav dropdown */
+.nav-group { position: relative; }
+.nav-group > .nav-grp-btn { color: var(--muted); background: none; border: 0; font-size: 14px; font-weight: 600; padding: 8px 12px;
+  border-radius: 10px; display: inline-flex; align-items: center; gap: 4px; box-shadow: none; }
+.nav-group > .nav-grp-btn svg { width: 14px; height: 14px; transition: rotate .2s; }
+.nav-group > .nav-grp-btn:hover { color: var(--ink); background: var(--bg2); transform: none; box-shadow: none; }
+.nav-group.active > .nav-grp-btn { color: var(--accent); }
+.nav-sub { position: absolute; top: calc(100% + 6px); left: 0; min-width: 200px; display: flex; flex-direction: column; gap: 2px; padding: 6px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow);
+  opacity: 0; pointer-events: none; transform: translateY(-4px); transition: opacity .15s, transform .15s; }
+.nav-sub::before { content: ""; position: absolute; left: 0; right: 0; top: -8px; height: 8px; }
+.nav-group:hover .nav-sub, .nav-group.open .nav-sub { opacity: 1; pointer-events: auto; transform: none; }
+.nav-group:hover .nav-grp-btn svg, .nav-group.open .nav-grp-btn svg { rotate: 180deg; }
+.nav-sub a.active { background: var(--accent-soft); }
+.nav-sub a.active::after { display: none; }
+@media (max-width: 900px) {
+  .nav-group > .nav-grp-btn { display: none; }
+  .nav-sub { position: static; opacity: 1; pointer-events: auto; transform: none; border: 0; box-shadow: none; padding: 0; min-width: 0; background: none; }
+  .nav-sub::before { display: none; }
+}
+/* farm tools: forms and results */
+.farm-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px 14px; align-items: end; padding: 18px; margin-top: 14px; }
+.farm-form .field { margin: 0; }
+.farm-form button.primary { width: 100%; }
+.farm-form .err { grid-column: 1 / -1; }
+.farm-form .err:empty { display: none; }
+.farm-out { margin-top: 16px; }
+.farm-out:empty { display: none; }
+.fit { list-style: none; padding: 0; margin: 0; font-size: 13.5px; display: flex; flex-direction: column; gap: 3px; }
+.fit li { padding-left: 20px; position: relative; }
+.fit li::before { position: absolute; left: 0; top: 0; font-weight: 800; }
+.fit li.ok::before { content: "✓"; color: var(--accent); }
+.fit li.no::before { content: "!"; color: var(--warn); left: 4px; }
+.dz .btns { margin-top: auto; padding-top: 4px; }
+/* farm calendar */
+.cal-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: flex-start; }
+.cal-head h2 { margin: 0 0 4px; }
+.cal-head > div:first-child { flex: 1 1 420px; }
+.cal-head .btns button { flex: none; white-space: nowrap; }
+.cal-strip { margin: 20px 0 6px; }
+.cal-months { display: grid; font-size: 12px; color: var(--muted); font-weight: 600; }
+.cal-months span { border-left: 1px solid var(--line); padding: 0 0 4px 6px; }
+.cal-track { position: relative; height: 30px; border-radius: 8px; background: var(--bg2); }
+.cal-seg { position: absolute; top: 0; bottom: 0; border-radius: 8px; }
+.cal-seg.prep { background: color-mix(in srgb, var(--muted) 22%, transparent); }
+.cal-seg.grow { background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); }
+.cal-seg.harvest { background: linear-gradient(90deg, var(--accent-2), var(--warn)); opacity: .75; }
+.cal-dot { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; border: 2px solid var(--card); background: var(--k); }
+.cal-today { position: absolute; top: -6px; bottom: -6px; width: 2px; background: var(--ink); opacity: .55; }
+.cal-today::after { content: "Today"; position: absolute; top: -16px; left: 4px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.cal-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--muted); margin: 10px 0 4px; }
+.cal-legend span::before, .cal-kind::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--k); margin-right: 6px; }
+.cal-list { display: flex; flex-direction: column; margin-top: 12px; }
+.cal-row { display: grid; grid-template-columns: 92px 104px 1fr; gap: 10px; padding: 9px 4px; border-bottom: 1px solid var(--line); font-size: 14px; align-items: baseline; }
+.cal-row.past { opacity: .55; }
+.cal-row time { font-weight: 700; font-variant-numeric: tabular-nums; }
+.cal-kind { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
+@media (max-width: 560px) { .cal-row { grid-template-columns: 70px 1fr; } .cal-row > span:last-child { grid-column: 1 / -1; } }
+.k-prep { --k: #8d99a6; } .k-sow { --k: var(--accent); } .k-water { --k: #3b82f6; } .k-nutrient { --k: #a855f7; }
+.k-weed { --k: #a16207; } .k-watch { --k: var(--bad); } .k-harvest { --k: var(--warn); }
+/* market & schemes */
+.mkt-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px; margin-top: 14px; align-items: start; }
+@media (max-width: 860px) { .mkt-grid { grid-template-columns: 1fr; } }
+.mkt-grid .card { margin: 0; }
+.mkt-grid .card-head input, .mkt-grid .card-head select { width: auto; max-width: 220px; }
+#mspTable td:first-child { font-weight: 600; }
+#mspTable tr.season td { background: var(--bg2); color: var(--muted); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; text-align: left; }
+.sch dl { margin: 0; display: grid; gap: 6px; font-size: 13.5px; }
+.sch dt { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.sch dd { margin: 0; }
+.sch a { color: var(--accent); font-weight: 600; }
+#mktContacts ul { margin: 6px 0 0; padding-left: 18px; color: var(--ink); font-size: 14px; }
+#mktContacts p { margin: 0 0 10px; }
 </style>
 </head>
 <body>
@@ -745,13 +833,22 @@ button.primary:not(:disabled):hover::before { animation: sheen .9s ease; }
       <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--accent)"/>
         <path d="M8.5 23.5C8.5 14 15 8.5 24 8.5c0 9.5-5.8 15.5-14.6 15.5" fill="none" stroke="var(--accent-ink)" stroke-width="2.2" stroke-linecap="round"/>
         <path d="M9 23.5 18 14.5" stroke="var(--accent-ink)" stroke-width="2.2" stroke-linecap="round"/></svg>
-      LeafScan <small>Plant disease diagnosis</small>
+      AgroVaidya
     </div>
     <nav class="nav" id="nav" aria-label="Main">
       <a href="#diagnose" class="active">Diagnose</a>
       <a href="#detect">What we detect</a>
       <a href="#how">How it works</a>
       <a href="#library">Disease library</a>
+      <div class="nav-group" id="farmGroup">
+        <button type="button" class="nav-grp-btn" aria-haspopup="true" aria-expanded="false">Farm tools
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="nav-sub">
+          <a href="#advisor">Crop advisor</a>
+          <a href="#calendar">Farm calendar</a>
+          <a href="#market">Market &amp; schemes</a>
+        </div>
+      </div>
       <a href="#history">History <span class="count" id="histCount" hidden></span></a>
       <a href="#about">About</a>
     </nav>
@@ -875,7 +972,7 @@ button.primary:not(:disabled):hover::before { animation: sheen .9s ease; }
 </svg>
 
   <div class="callout offline" id="offline" role="alert" hidden>
-    <div><b>LeafScan's data didn't load.</b> Please check your connection and try again.</div>
+    <div><b>AgroVaidya's data didn't load.</b> Please check your connection and try again.</div>
     <button type="button" class="small" id="retry">Retry</button>
   </div>
   <div class="form-panel" id="formPanel">
@@ -934,7 +1031,7 @@ button.primary:not(:disabled):hover::before { animation: sheen .9s ease; }
       </div>
     </div>
   </form>
-  <p class="panel-note">LeafScan · Decision support, not a laboratory diagnosis.</p>
+  <p class="panel-note">AgroVaidya · Decision support, not a laboratory diagnosis.</p>
   </div>
   <div id="out" aria-live="polite"></div>
   </section>
@@ -968,7 +1065,7 @@ button.primary:not(:disabled):hover::before { animation: sheen .9s ease; }
   </section>
 
   <section id="library" class="page-sec">
-    <div class="sec-head"><span class="eyebrow-lbl">Disease library</span><h2 class="sec-title">Browse the diseases LeafScan knows</h2>
+    <div class="sec-head"><span class="eyebrow-lbl">Disease library</span><h2 class="sec-title">Browse the diseases AgroVaidya knows</h2>
       <p class="small" id="libSummary">Loading…</p></div>
     <div class="lib-tools card">
       <input type="search" id="libSearch" placeholder="Search disease, pathogen or symptom…" aria-label="Search diseases">
@@ -977,6 +1074,54 @@ button.primary:not(:disabled):hover::before { animation: sheen .9s ease; }
     </div>
     <div class="lib-grid" id="libGrid"></div>
     <p class="small" id="libEmpty" hidden>No disease matches that search.</p>
+  </section>
+
+  <section id="advisor" class="page-sec">
+    <div class="sec-head"><span class="eyebrow-lbl">Crop advisor</span><h2 class="sec-title">Which crop suits your field this season?</h2>
+      <p class="small" id="advNote">Loading…</p></div>
+    <form class="card farm-form" id="advForm" novalidate>
+      <div class="field"><label for="advState">State</label><select id="advState"><option value="">Loading…</option></select></div>
+      <div class="field"><label for="advSeason">Season</label><select id="advSeason"></select></div>
+      <div class="field"><label for="advSoil">Soil</label><select id="advSoil"></select></div>
+      <div class="field"><label for="advWater">Water</label><select id="advWater"></select></div>
+      <div class="field"><label for="advPrev">Last season's crop</label><select id="advPrev"></select></div>
+      <div class="field"><button class="primary" type="submit">Suggest crops</button></div>
+      <div class="err" id="advErr" role="alert"></div>
+    </form>
+    <div class="farm-out" id="advOut" aria-live="polite"></div>
+  </section>
+
+  <section id="calendar" class="page-sec">
+    <div class="sec-head"><span class="eyebrow-lbl">Farm calendar</span><h2 class="sec-title">A season plan for your crop</h2>
+      <p class="small" id="calNote">Loading…</p></div>
+    <form class="card farm-form" id="calForm" novalidate>
+      <div class="field"><label for="calCrop">Crop</label><select id="calCrop"><option value="">Loading…</option></select></div>
+      <div class="field"><label for="calState">State</label><select id="calState"></select></div>
+      <div class="field"><label for="calSeason">Season</label><select id="calSeason"></select></div>
+      <div class="field"><button class="primary" type="submit">Make calendar</button></div>
+      <div class="err" id="calErr" role="alert"></div>
+    </form>
+    <div class="farm-out" id="calOut" aria-live="polite"></div>
+  </section>
+
+  <section id="market" class="page-sec">
+    <div class="sec-head"><span class="eyebrow-lbl">Market &amp; schemes</span><h2 class="sec-title">Support prices and schemes for farmers</h2>
+      <p class="small" id="mktNote">Loading…</p></div>
+    <div class="mkt-grid">
+      <div class="card">
+        <div class="card-head"><h2>Minimum Support Prices</h2><input type="search" id="mspSearch" placeholder="Search crop…" aria-label="Search MSP crops"></div>
+        <div class="tablewrap"><table class="metrics" id="mspTable"></table></div>
+        <p class="small" id="mspNote" style="margin:10px 0 0"></p>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>Who to ask</h2><select id="mktState" aria-label="Your state"></select></div>
+        <div id="mktContacts" class="small"></div>
+      </div>
+    </div>
+    <div class="sec-head row" style="margin-top:22px"><div><h3 class="cov-h" style="margin:0">Government schemes</h3>
+      <p class="small" style="margin:4px 0 0">Central schemes. Rules and amounts change: the official site is the final word.</p></div>
+      <select id="schNeed" aria-label="Filter schemes by need" style="width:auto"></select></div>
+    <div class="lib-grid" id="schGrid"></div>
   </section>
 
   <section id="history" class="page-sec">
@@ -1000,14 +1145,14 @@ button.primary:not(:disabled):hover::before { animation: sheen .9s ease; }
       <h3 style="margin-top:22px">Naming a disease at 60% vs the earlier 80%</h3>
       <p class="small" style="margin:0 0 6px">Validation photos only. These photos were also used
         to calibrate the model, so the numbers are likely a little optimistic. Not yet confirmed on a held-out test set.</p>
-      <table class="metrics">
+      <div class="tablewrap"><table class="metrics">
         <tr><th>Validation set</th><th>Named<br>at 60%</th><th>Correct<br>at 60%</th><th>Named<br>at 80%</th><th>Correct<br>at 80%</th></tr>
         <tr><td>Lab photos<br><span class="small">PlantVillage, n=5,203</span></td><td>74.5%</td><td>99.7%</td><td>74.2%</td><td>99.8%</td></tr>
         <tr><td>Field photos<br><span class="small">PlantDoc, n=229</span></td><td>68.1%</td><td>87.2%<br><span class="small">81.0–91.5</span></td><td>62.4%</td><td>89.5%<br><span class="small">83.4–93.5</span></td></tr>
         <tr><td>Apple field<br><span class="small">n=1,957</span></td><td>99.0%</td><td>98.8%</td><td>98.0%</td><td>99.2%</td></tr>
         <tr><td>Wrong crop typed<br><span class="small">field photos, 2,977 pairs</span></td><td colspan="2">0.8% wrongly named</td><td colspan="2">0.6% wrongly named</td></tr>
         <tr><td>Not a crop leaf<br><span class="small">textures &amp; other plants</span></td><td colspan="2">4.3–4.4% wrongly named</td><td colspan="2">3.0–3.6% wrongly named</td></tr>
-      </table>
+      </table></div>
       <p class="small" style="margin:10px 0 0">So far, on validation, 60% names about 6 more field photos in 100 for about 2 points less accuracy, and slightly more false names on non-crop photos.
         Field ranges are 95% intervals (small set). Lab photos are named only 74.5% of the time because 5 crops with a single trained class
         (blueberry, citrus, raspberry, soybean, squash) are never named by design; on the other lab photos it is 99.7%.
@@ -1029,7 +1174,7 @@ button.primary:not(:disabled):hover::before { animation: sheen .9s ease; }
     <pre id="histText"></pre>
     <div class="btns"><button type="button" class="small" id="histCopy">Copy</button><button type="button" class="small" id="histDownload">Download .txt</button></div>
   </dialog>
-  <footer>LeafScan · Decision support, not a laboratory diagnosis.</footer>
+  <footer>AgroVaidya · Decision support, not a laboratory diagnosis.</footer>
 </main>
 <div id="gust" aria-hidden="true"></div>
 <script>
@@ -1061,7 +1206,7 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 if (canHover && !calm) {
   let rx = 0, ry = 0, tiltFrame = 0;
   $("hero").addEventListener("pointermove", (e) => {
-    if ($("scene").classList.contains("open")) return;   // the anatomy view stays still so its labels line up
+    if ($("scene").classList.contains("open") || document.documentElement.classList.contains("lite")) return;   // the anatomy view stays still so its labels line up
     const r = $("hero").getBoundingClientRect();
     const nx = -((e.clientY - r.top) / r.height - 0.5) * 14, ny = ((e.clientX - r.left) / r.width - 0.5) * 22;
     if (Math.abs(nx - rx) < 0.5 && Math.abs(ny - ry) < 0.5) return;
@@ -1075,7 +1220,7 @@ if (canHover && !calm) {
 
   let tilted = null;
   document.addEventListener("pointermove", (e) => {
-    const el = e.target.closest && e.target.closest("[data-tilt]");
+    const el = !document.documentElement.classList.contains("lite") && e.target.closest && e.target.closest("[data-tilt]");
     if (tilted && tilted !== el) { tilted.classList.remove("tilting"); tilted.style.transform = ""; }
     tilted = el;
     if (!el) return;
@@ -1104,6 +1249,7 @@ if (canHover && !calm) {
       if (moving) requestAnimationFrame(frame);
     }
     document.addEventListener("pointermove", (e) => {
+      if (document.documentElement.classList.contains("lite")) return;
       tx = e.clientX; ty = e.clientY; trail.classList.add("on");
       if (!moving) { moving = true; requestAnimationFrame(frame); }
     });
@@ -1450,7 +1596,7 @@ function copyReport(btn) {
 function downloadReport() {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([lastReport], {type: "text/plain"}));
-  a.download = "leafscan-report.txt"; a.click();
+  a.download = "agrovaidya-report.txt"; a.click();
 }
 
 function symptomsCard(d) {
@@ -1548,8 +1694,18 @@ $("menuBtn").onclick = () => {
   $("menuBtn").setAttribute("aria-expanded", open);
 };
 $("nav").addEventListener("click", (e) => {
-  if (e.target.closest("a")) { $("nav").classList.remove("open"); $("menuBtn").setAttribute("aria-expanded", "false"); }
+  if (e.target.closest("a")) { $("nav").classList.remove("open"); $("menuBtn").setAttribute("aria-expanded", "false"); setFarmMenu(false); }
 });
+// Farm tools dropdown: opens on hover with a mouse, on click or keyboard otherwise
+const farmBtn = $("farmGroup").querySelector(".nav-grp-btn");
+function setFarmMenu(open) {
+  $("farmGroup").classList.toggle("open", open);
+  farmBtn.setAttribute("aria-expanded", open);
+}
+farmBtn.onclick = () => setFarmMenu(!$("farmGroup").classList.contains("open"));
+document.addEventListener("click", (e) => { if (!e.target.closest("#farmGroup")) setFarmMenu(false); });
+$("farmGroup").addEventListener("keydown", (e) => { if (e.key === "Escape") { setFarmMenu(false); farmBtn.focus(); } });
+$("farmGroup").addEventListener("focusout", (e) => { if (!$("farmGroup").contains(e.relatedTarget)) setFarmMenu(false); });
 // ---- views: each nav link shows only its own section ----
 const navLinks = [...document.querySelectorAll(".nav a")];
 const views = [...document.querySelectorAll(".page-sec")];
@@ -1559,6 +1715,7 @@ function markNav(view) {
     a.classList.toggle("active", on);
     if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   });
+  $("farmGroup").classList.toggle("active", !!$("farmGroup").querySelector("a.active"));
 }
 function applyView(view) {
   views.forEach((v) => v.classList.toggle("is-current", v === view));
@@ -1569,7 +1726,8 @@ function applyView(view) {
 // ---- section change effects: a leaf unfurling, a raindrop ripple, a gust of wind ----
 // Each effect first hides the screen, the section swaps out of sight, then the effect clears. Only transform and
 // opacity animate, so they keep running on the GPU even while the browser lays out a heavy section.
-const VIEW_FX = {diagnose: "wind", detect: "wind", how: "wind", library: "wind", history: "wind", about: "wind"};
+const VIEW_FX = {diagnose: "wind", detect: "wind", how: "wind", library: "wind", advisor: "wind", calendar: "wind", market: "wind",
+  history: "wind", about: "wind"};
 const GREENS = ["#22c55e", "#16a34a", "#4ade80", "#84cc16"], POLLEN = ["#fde047", "#facc15", "#fbcfe8", "#f9a8d4"];
 const AUTUMN = ["#f59e0b", "#ea580c", "#b45309", "#facc15"];
 const PETAL = (dark, light) => `<svg viewBox="0 0 50 100" preserveAspectRatio="none"><defs><linearGradient id="fxP${dark.slice(1)}" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${dark}"/><stop offset="1" stop-color="${light}"/></linearGradient></defs>
@@ -1677,6 +1835,10 @@ const FX = {
   // a gust carries the old section away with a drift of leaves (autumn ones on every other tab: Diagnose, How it works, History)
   wind(c, dir, id) {
     const main = document.querySelector("main");
+    // pivot on the middle of the screen, not of the whole section: on a tall page (Market & schemes) the section's middle
+    // is far below the screen and the slant would shove and lean the visible part differently from a short page
+    const pivot = () => { main.style.transformOrigin = `50% ${innerHeight / 2 - main.getBoundingClientRect().top}px`; };
+    pivot();
     main.style.willChange = "transform, opacity";
     for (let i = 0; i < 16; i++) {
       const y = rand(-0.05, 1) * innerHeight, x0 = dir > 0 ? innerWidth + 60 : -60, x1 = dir > 0 ? -60 : innerWidth + 60, sway = rand(30, 110), spin = rand(180, 620);
@@ -1687,8 +1849,9 @@ const FX = {
     const covered = main.animate([{transform: "none", opacity: 1}, {transform: `translateX(${-dir * 9}vw) skewX(${dir * 5}deg)`, opacity: 0}],
       {duration: 320, easing: "cubic-bezier(.5, 0, .8, .5)", fill: "both"}).finished;
     return {covered, reveal: () => {
-      const clear = () => { main.getAnimations().forEach((a) => a.cancel()); main.style.willChange = ""; };
+      const clear = () => { main.getAnimations().forEach((a) => a.cancel()); main.style.willChange = main.style.transformOrigin = ""; };
       main.getAnimations().forEach((a) => a.cancel());
+      pivot();
       main.animate([{transform: `translateX(${dir * 6}vw)`, opacity: 0}, {transform: "none", opacity: 1}],
         {duration: 440, easing: "cubic-bezier(.2, .7, .3, 1)", fill: "both"}).finished.then(clear, () => {});
     }};
@@ -1701,7 +1864,7 @@ function clearFx() {
   $("gust").replaceChildren();
   const main = document.querySelector("main");
   main.getAnimations().forEach((a) => a.cancel());
-  main.style.willChange = "";
+  main.style.willChange = main.style.transformOrigin = "";
   document.documentElement.classList.remove("fx-run");
 }
 async function showView() {
@@ -1729,15 +1892,49 @@ document.body.classList.add("routed");
 window.addEventListener("hashchange", showView);
 showView();
 $("toForm").onclick = () => $("formPanel").scrollIntoView({behavior: "smooth", block: "start"});
-// one wheel movement turns the Diagnose page: intro <-> form (free scrolling once a report is showing)
+// one wheel movement turns the Diagnose page: intro <-> form (free scrolling once a report is showing).
+// The listener has to be able to cancel the wheel, which makes the browser wait for the script before every scroll, so it
+// is attached only while the Diagnose page is showing and every other page scrolls without waiting.
 let wheelLock = 0;
-window.addEventListener("wheel", (e) => {
+function turnPage(e) {
   if (document.documentElement.dataset.view !== "diagnose" || $("out").innerHTML || e.ctrlKey || !matchMedia("(min-width: 861px)").matches) return;
   e.preventDefault();
   if (Math.abs(e.deltaY) < 4 || performance.now() < wheelLock) return;
   wheelLock = performance.now() + 700;
   $(e.deltaY > 0 ? "formPanel" : "hero").scrollIntoView({behavior: "smooth", block: "start"});
-}, {passive: false});
+}
+function syncWheel() {
+  const el = location.hash && document.getElementById(location.hash.slice(1));   // same rule as showView()
+  const onDiagnose = !views.some((v) => v.id !== "diagnose" && el && (v === el || v.contains(el)));
+  window[onDiagnose ? "addEventListener" : "removeEventListener"]("wheel", turnPage, {passive: false});
+}
+window.addEventListener("hashchange", syncWheel);
+syncWheel();
+
+// Pause the hero scene's loops while it is off screen.
+new IntersectionObserver(([e]) => $("scene").classList.toggle("paused", !e.isIntersecting)).observe($("scene"));
+
+// Lite mode: if this device can't draw the page smoothly (no graphics acceleration, an old phone), drop the continuous
+// motion and blur. Measured once, on idle frames shortly after load, while the page is visible.
+(function detectLite() {
+  try {   // drawing in software (no working graphics driver): every frame is drawn by the CPU
+    const gl = document.createElement("canvas").getContext("webgl"), info = gl && gl.getExtension("WEBGL_debug_renderer_info");
+    const renderer = info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : "";
+    gl && gl.getExtension("WEBGL_lose_context")?.loseContext();
+    if (/SwiftShader|Basic Render|llvmpipe|Software/i.test(renderer)) return document.documentElement.classList.add("lite");
+  } catch (e) {}
+  if (document.hidden) return document.addEventListener("visibilitychange", detectLite, {once: true});
+  setTimeout(() => {
+    const times = []; let last = performance.now();
+    const tick = (now) => {
+      times.push(now - last); last = now;
+      if (times.length < 30) return requestAnimationFrame(tick);
+      times.sort((a, b) => a - b);
+      if (times[15] > 30) document.documentElement.classList.add("lite");   // median frame slower than ~33 fps
+    };
+    requestAnimationFrame(tick);
+  }, 2500);
+})();
 
 // ---- what we detect ----
 async function loadCoverage() {
@@ -1804,6 +2001,251 @@ $("libCrop").addEventListener("change", drawLibrary);
 $("libModel").addEventListener("change", drawLibrary);
 loadLibrary();
 
+// ---- farm tools: crop advisor, farm calendar, market & schemes (data: stage11/data/farm.yaml) ----
+// Everything is matched here in the page, so the server and the browser version give the same answers.
+let farm = null;
+const KINDS = {prep: "Prepare", sow: "Sow / plant", water: "Water", nutrient: "Nutrients", weed: "Weeds", watch: "Watch for", harvest: "Harvest"};
+const REGION_NAMES = {north: "the northern plains", hill: "the hill states", east: "eastern India", northeast: "the north-east",
+  central: "central India", west: "western India", south: "southern India"};
+const NEEDS = {income: "Income support", insurance: "Crop insurance", credit: "Credit", irrigation: "Irrigation",
+  selling: "Selling your crop", soil: "Soil testing", pension: "Pension"};
+const DAY = 864e5;
+const seasonNow = () => { const m = new Date().getMonth() + 1; return m >= 6 && m <= 9 ? "kharif" : m >= 3 && m <= 5 ? "zaid" : "rabi"; };
+const opts = (items, blank) => (blank != null ? `<option value="">${esc(blank)}</option>` : "") +
+  items.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join("");
+const regionOf = (state) => Object.keys(farm.regions).find((r) => farm.regions[r].includes(state)) || "";
+const cropBy = (key) => farm.crops.find((c) => c.key === key);
+const seasonName = (id) => (farm.seasons.find((s) => s.id === id) || {name: id}).name;
+const inr = (n) => "₹" + Number(n).toLocaleString("en-IN");
+const fmtDate = (d, year) => d.toLocaleDateString("en-IN", year ? {day: "numeric", month: "short", year: "numeric"} : {day: "numeric", month: "short"});
+function mspOf(key) {
+  for (const s of farm.msp) { const p = s.prices.find((x) => x.key === key); if (p) return {...p, season: s.season}; }
+  return null;
+}
+
+async function loadFarm() {
+  try {
+    const r = await fetch("/api/farm");
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    farm = await r.json();
+  } catch (e) {
+    for (const id of ["advNote", "calNote", "mktNote"]) $(id).textContent = "Farm data unavailable: the server is not reachable.";
+    return;
+  }
+  const states = Object.values(farm.regions).flat().sort();
+  let saved = "";
+  try { saved = localStorage.getItem("leafscan.state") || ""; } catch (e) {}
+  for (const id of ["advState", "calState", "mktState"]) {
+    $(id).innerHTML = opts(states.map((s) => [s, s]), id === "mktState" ? "All India" : "Choose…");
+    if (states.includes(saved)) $(id).value = saved;
+  }
+  $("advSeason").innerHTML = opts(farm.seasons.map((s) => [s.id, `${s.name} (${s.months})`]));
+  $("advSeason").value = seasonNow();
+  $("advSoil").innerHTML = opts(farm.soils.map((s) => [s.id, s.name]), "Not sure");
+  $("advWater").innerHTML = opts(farm.water_sources.map((w) => [w.id, w.name]));
+  $("advPrev").innerHTML = opts(farm.crops.map((c) => [c.key, c.name]), "Other / fallow");
+  $("calCrop").innerHTML = opts(farm.crops.map((c) => [c.key, c.name]), "Choose…");
+  fillCalSeasons();
+  $("schNeed").innerHTML = opts(Object.entries(NEEDS).filter(([k]) => farm.schemes.some((s) => s.need === k)), "All needs");
+  const general = `General guidance checked ${farm.checked}, not expert-reviewed. Follow your State Agricultural University and KVK for your district.`;
+  $("advNote").textContent = `Matches ${farm.crops.length} field crops to your state, season, soil, water and last crop, and says why. ${general}`;
+  $("calNote").textContent = `Key jobs from land preparation to harvest, dated for your region. Like the rest of AgroVaidya, no doses: take them from your soil test. ${general}`;
+  $("mktNote").textContent = `Minimum Support Prices announced by the Government of India, the main central schemes and where to get help. Checked ${farm.checked}.`;
+  drawMarket();
+}
+
+// ---- crop advisor ----
+// Main crops of this state in this season, by the data (a crop grown only in some states that season counts only there).
+function mainHere(c, state, season) {
+  const only = c.season_states && c.season_states[season];
+  return c.seasons.includes(season) && c.states.includes(state) && (!only || only.includes(state));
+}
+// True when the list has no main crop for this state and season, so "not a main crop" would say more than the data knows.
+const fewMainCrops = (state, season) => !farm.crops.some((c) => mainHere(c, state, season));
+function adviseCrops(state, season, soil, water, prev) {
+  const ws = farm.water_sources.find((w) => w.id === water) || farm.water_sources[0];
+  const unknownState = fewMainCrops(state, season);
+  const soilName = soil ? farm.soils.find((s) => s.id === soil).name : "";
+  const last = cropBy(prev);
+  return farm.crops.filter((c) => c.seasons.includes(season)).map((c) => {
+    let score = 0;
+    const good = [], bad = [];
+    const only = c.season_states && c.season_states[season];
+    if (only && !only.includes(state)) {
+      score -= 3;
+      bad.push(`As a ${seasonName(season).toLowerCase()} crop it is grown mainly in ${only.slice(0, 3).join(", ")}${only.length > 3 ? " and a few other states" : ""}.`);
+    }
+    if (unknownState) score += 2;  // the list doesn't know this state's main crops: neutral, neither for nor against
+    else if (mainHere(c, state, season)) { score += 3; good.push(`A main crop in ${state}.`); }
+    else if (!only) bad.push(`${state} is not among its main growing states in our list: check local varieties and buyers first.`);
+    // (when the season limits it to other states, the note above already says so)
+    if (soil) {
+      if (c.soils.includes(soil)) { score += 2; good.push(`Grows well in ${soilName.toLowerCase()} soil.`); }
+      else { score -= 1; bad.push(`${soilName} soil is not ideal for it.`); }
+    }
+    if (!ws.irrigated) {
+      if (c.water === "high") { score -= 3; bad.push("Needs assured irrigation: risky on rain alone."); }
+      else if (c.water === "low") { score += 1; good.push("Needs little water."); }
+      else if (season !== "kharif") { score -= 1; bad.push("Needs a few irrigations outside the monsoon."); }
+    } else if (ws.id === "drip" && c.drip) { score += 1; good.push("Responds well to drip irrigation."); }
+    if (last) {
+      if (last.key === c.key) { score -= 2; bad.push("Same crop as last season: its pests and diseases build up in the field."); }
+      else if (last.group === c.group && ["solanaceae", "legume"].includes(c.group)) { score -= 1; bad.push(`Same family as ${last.name}: they share pests and diseases.`); }
+      else if (c.group === "legume") { score += 1; good.push(`As a legume it adds nitrogen to the soil after ${last.name.toLowerCase()}.`); }
+      else if (last.group === "legume") { score += 1; good.push(`Benefits from the nitrogen left by ${last.name.toLowerCase()}.`); }
+    }
+    return {c, score, good, bad};
+  }).sort((a, b) => b.score - a.score || a.c.name.localeCompare(b.c.name));
+}
+function fitBadge(r) {
+  if (r.score >= 4 && r.bad.length === 0) return '<span class="badge">Good fit</span>';
+  if (r.score >= 2) return '<span class="badge db">Possible</span>';
+  return '<span class="badge warn">Risky</span>';
+}
+$("advForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (!farm) return;
+  const state = $("advState").value, season = $("advSeason").value;
+  $("advErr").textContent = state ? "" : "Please choose your state.";
+  if (!state) return;
+  const res = adviseCrops(state, season, $("advSoil").value, $("advWater").value, $("advPrev").value);
+  if (!res.length) { $("advOut").innerHTML = '<div class="empty">No crop in the list is grown in this season.</div>'; return; }
+  const few = fewMainCrops(state, season) ? `<div class="callout" style="margin:0 0 10px">Our crop list doesn't record the main
+    ${esc(seasonName(season).toLowerCase())} crops of ${esc(state)}, so these crops are matched on soil, water and last crop only.
+    Your KVK or State Agricultural University knows what grows well locally.</div>` : "";
+  $("advOut").innerHTML = `${few}<p class="small" style="margin:0 0 4px">${res.length} crops for ${esc(seasonName(season))} in ${esc(state)}, best match first.
+    Profit depends on local prices and costs, so ask your KVK about varieties and demand before you decide.</p>
+    <div class="lib-grid" style="margin-top:8px">${res.map((r) => {
+      const m = r.c.msp && mspOf(r.c.msp);
+      return `<div class="dz">
+        <div class="dz-top"><span class="dz-crop">${esc(r.c.local)}</span>${fitBadge(r)}</div>
+        <b>${esc(r.c.name)}</b>
+        <div class="small">${r.c.days[0]}–${r.c.days[1]} days · ${esc(r.c.water)} water need${m ? ` · MSP ${inr(m.price)}/q` : ""}</div>
+        <ul class="fit">${r.good.map((g) => `<li class="ok">${esc(g)}</li>`).join("")}${r.bad.map((b) => `<li class="no">${esc(b)}</li>`).join("")}</ul>
+        <div class="btns"><button type="button" class="small" data-cal="${esc(r.c.key)}">Plan calendar</button>
+          ${r.c.library ? `<button type="button" class="small" data-lib="${esc(r.c.library)}">Diseases</button>` : ""}</div>
+      </div>`;
+    }).join("")}</div>`;
+});
+function openLibrary(crop) {
+  $("libCrop").value = crop; $("libSearch").value = ""; $("libModel").checked = false;
+  drawLibrary();
+  location.hash = "#library";
+}
+$("advOut").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.lib) return openLibrary(b.dataset.lib);
+  if (b.dataset.cal) {
+    $("calCrop").value = b.dataset.cal; $("calState").value = $("advState").value;
+    fillCalSeasons($("advSeason").value);
+    drawCalendar();
+    location.hash = "#calendar";
+  }
+});
+
+// ---- farm calendar ----
+function fillCalSeasons(prefer) {
+  const c = cropBy($("calCrop").value), list = c ? c.seasons : farm.seasons.map((s) => s.id);
+  $("calSeason").innerHTML = opts(list.map((id) => [id, seasonName(id)]));
+  $("calSeason").value = list.includes(prefer) ? prefer : list.includes(seasonNow()) ? seasonNow() : list[0];
+}
+$("calCrop").addEventListener("change", () => fillCalSeasons($("calSeason").value));
+function sowingDate(c, season, state) {
+  const by = c.sow[season], region = regionOf(state), [m, d] = by[region] || by.default;
+  const now = new Date(), end = Math.max(c.days[1], ...c.stages.map((s) => s.day));
+  let date = new Date(now.getFullYear() - 1, m - 1, d);
+  while (date.getTime() + end * DAY < now.getTime()) date = new Date(date.getFullYear() + 1, m - 1, d);  // this season, or the next one
+  return {date, region};
+}
+let calText = "";
+function drawCalendar() {
+  const c = cropBy($("calCrop").value), state = $("calState").value, season = $("calSeason").value;
+  $("calErr").textContent = !c ? "Please choose a crop." : !state ? "Please choose your state." : "";
+  if (!c || !state) return;
+  const {date: sow, region} = sowingDate(c, season, state);
+  const at = (day) => new Date(sow.getTime() + day * DAY);
+  const stages = [...c.stages].sort((a, b) => a.day - b.day);
+  const first = Math.min(0, stages[0].day), harvestDay = Math.min(...stages.filter((s) => s.kind === "harvest").map((s) => s.day));
+  const last = Math.max(c.days[1], ...stages.map((s) => s.day));
+  const t0 = new Date(at(first).getFullYear(), at(first).getMonth(), 1), endD = at(last);
+  const t1 = new Date(endD.getFullYear(), endD.getMonth() + 1, 1), span = t1 - t0;
+  const pos = (d) => (100 * (d - t0) / span).toFixed(2) + "%";
+  const months = [];
+  for (let d = new Date(t0); d < t1; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) months.push(d);
+  const now = new Date(), showToday = now > t0 && now < t1;
+  const seg = (cls, a, b) => `<div class="cal-seg ${cls}" style="left:${pos(at(a))};width:calc(${pos(at(b))} - ${pos(at(a))})"></div>`;
+  const where = region ? `in ${REGION_NAMES[region]}` : "(a general date)";
+  const m = c.msp && mspOf(c.msp);
+  const diseases = c.library ? library.filter((d) => d.crop === c.library).map((d) => d.name) : [];
+  calText = [`${c.name} · ${state} · ${seasonName(season)} season`, `Sowing / planting around ${fmtDate(sow, true)} ${where}.`, "",
+    ...stages.map((s) => `${fmtDate(at(s.day), true).padEnd(13)} ${KINDS[s.kind].padEnd(12)} ${s.text}`), "",
+    `Field duration ${c.days[0]}–${c.days[1]} days. Dates are approximate; doses come from your soil test and SAU schedule.`,
+    "AgroVaidya farm calendar · general guidance, not expert-reviewed."].join("\n");
+  $("calOut").innerHTML = `<div class="card">
+    <div class="cal-head"><div><h2>${esc(c.name)} <span class="small">· ${esc(state)} · ${esc(seasonName(season))}</span></h2>
+      <p class="small" style="margin:0">Sowing or planting around <b>${esc(fmtDate(sow, true))}</b> ${esc(where)}, harvest from about
+      <b>${esc(fmtDate(at(harvestDay), true))}</b>. Shift the dates with your variety, the rains and your SAU's advice.</p></div>
+      <div class="btns" style="margin:0"><button type="button" class="small" id="calCopy">Copy</button><button type="button" class="small" id="calDownload">Download .txt</button></div></div>
+    <div class="cal-strip">
+      <div class="cal-months" style="grid-template-columns:repeat(${months.length},1fr)">${months.map((d) =>
+        `<span>${esc(d.toLocaleDateString("en-IN", {month: "short"}))}${d.getMonth() === 0 || d === months[0] ? " " + String(d.getFullYear()).slice(2) : ""}</span>`).join("")}</div>
+      <div class="cal-track">${first < 0 ? seg("prep", first, 0) : ""}${seg("grow", 0, harvestDay)}${seg("harvest", harvestDay, last)}
+        ${stages.map((s) => `<i class="cal-dot k-${s.kind}" style="left:${pos(at(s.day))}" title="${esc(fmtDate(at(s.day)) + ": " + s.text)}"></i>`).join("")}
+        ${showToday ? `<div class="cal-today" style="left:${pos(now)}"></div>` : ""}</div>
+    </div>
+    <div class="cal-legend">${Object.entries(KINDS).filter(([k]) => stages.some((s) => s.kind === k)).map(([k, v]) => `<span class="k-${k}">${esc(v)}</span>`).join("")}</div>
+    <div class="cal-list">${stages.map((s) => `<div class="cal-row${at(s.day) < now ? " past" : ""}">
+      <time datetime="${at(s.day).toISOString().slice(0, 10)}">${esc(fmtDate(at(s.day)))}</time>
+      <span class="cal-kind k-${s.kind}">${esc(KINDS[s.kind])}</span><span>${esc(s.text)}</span></div>`).join("")}</div>
+    ${diseases.length ? `<div class="chips"><span class="lbl">Diseases to watch for:</span>${diseases.map((n) => `<span>${esc(n)}</span>`).join("")}
+      <button type="button" class="small" data-lib="${esc(c.library)}">Open in Disease library</button></div>` : ""}
+    <p class="small" style="margin:14px 0 0">Field duration ${c.days[0]}–${c.days[1]} days.${m ? ` MSP ${esc(m.season)}: ${inr(m.price)} per quintal.` : ""}
+      Diagnose a sick leaf any time on the <a href="#diagnose">Diagnose</a> page.</p>
+  </div>`;
+}
+$("calForm").addEventListener("submit", (e) => { e.preventDefault(); if (farm) drawCalendar(); });
+$("calOut").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.lib) openLibrary(b.dataset.lib);
+  else if (b.id === "calCopy") navigator.clipboard && navigator.clipboard.writeText(calText);
+  else if (b.id === "calDownload") {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([calText], {type: "text/plain"}));
+    a.download = "agrovaidya-calendar.txt"; a.click();
+  }
+});
+
+// ---- market & schemes ----
+function drawMarket() {
+  if (!farm) return;
+  const q = $("mspSearch").value.trim().toLowerCase();
+  const rows = farm.msp.map((s) => {
+    const ps = s.prices.filter((p) => !q || p.name.toLowerCase().includes(q));
+    return ps.length ? `<tr class="season"><td colspan="3">${esc(s.season)} · announced ${esc(s.announced)} · <a href="${esc(s.source)}" target="_blank" rel="noopener">source</a></td></tr>` +
+      ps.map((p) => `<tr><td>${esc(p.name)}</td><td>${inr(p.price)}</td><td>+${inr(p.rise)}</td></tr>`).join("") : "";
+  }).join("");
+  $("mspTable").innerHTML = `<tr><th>Crop</th><th>MSP per quintal</th><th>Rise</th></tr>` + (rows || '<tr><td colspan="3" class="small">No crop matches that search.</td></tr>');
+  $("mspNote").textContent = "The price at which government agencies buy, where procurement runs. Mandi prices can be higher or lower: compare them on Agmarknet or e-NAM before you sell. " +
+    "Some kharif figures are the 2025-26 price plus the announced rise.";
+  const need = $("schNeed").value;
+  $("schGrid").innerHTML = farm.schemes.filter((s) => !need || s.need === need).map((s) => `<div class="dz sch">
+    <div class="dz-top"><span class="dz-crop">${esc(NEEDS[s.need] || s.need)}</span></div>
+    <b>${esc(s.name)}</b>
+    <dl><dt>What you get</dt><dd>${esc(s.what)}</dd><dt>Who</dt><dd>${esc(s.who)}</dd><dt>How to apply</dt><dd>${esc(s.how)}</dd>
+      ${s.helpline ? `<dt>Helpline</dt><dd>${esc(s.helpline)}</dd>` : ""}</dl>
+    ${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url.replace(/^https?:\/\/(www\.)?/, ""))} ↗</a>` : ""}
+  </div>`).join("");
+  const res = farm.resources, state = $("mktState").value, labs = state && res.states[state] ? res.states[state].labs : [];
+  $("mktContacts").innerHTML = `<p><b>${esc(res.national.helpline)}</b><br>Questions in your language on crops, prices and schemes.</p>
+    <p>${esc(res.national.kvk)}.</p>
+    ${labs.length ? `<p style="margin:0">Agricultural universities and labs in ${esc(state)}:</p><ul>${labs.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>`
+      : '<p style="margin:0">Choose your state to see its agricultural universities and labs.</p>'}`;
+}
+$("mspSearch").addEventListener("input", drawMarket);
+$("schNeed").addEventListener("change", drawMarket);
+$("mktState").addEventListener("change", drawMarket);
+loadFarm();
+
 // ---- history (this browser only) ----
 const HKEY = "leafscan.history";
 function readHistory() { try { return JSON.parse(localStorage.getItem(HKEY)) || []; } catch (e) { return []; } }
@@ -1855,7 +2297,7 @@ $("histCopy").onclick = () => navigator.clipboard && navigator.clipboard.writeTe
 $("histDownload").onclick = () => {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([histShown], {type: "text/plain"}));
-  a.download = "leafscan-report.txt"; a.click();
+  a.download = "agrovaidya-report.txt"; a.click();
 };
 $("histClear").onclick = () => { if (confirm("Delete all saved diagnoses from this browser?")) { writeHistory([]); drawHistory(); } };
 drawHistory();

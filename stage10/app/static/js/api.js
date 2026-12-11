@@ -1,4 +1,4 @@
-// Thin client for the local AgroVaidya API. All decisions are made by the server; this file only transports data.
+// Thin client for the local AgroVaidya Voice API. All decisions are made by the server; this file only transports data.
 
 export const API = "/api/v1";
 

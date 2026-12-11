@@ -1,7 +1,7 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://agrovaidya.invalid/stage10/kb/kb_records.schema.json",
- "title": "AgroVaidya knowledge-base record types (v1)",
+ "title": "AgroVaidya Voice knowledge-base record types (v1)",
  "$defs": {
   "id_source": {
    "type": "string",

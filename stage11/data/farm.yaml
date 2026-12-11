@@ -1,0 +1,533 @@
+# Farm planning data for the Crop advisor, Farm calendar and Market & schemes sections.
+# Curated from public ICAR / State Agricultural University packages of practices and Government of India releases.
+# General guidance for the plains of each region, NOT expert-reviewed and NOT a substitute for the local package of
+# practices: sowing dates shift with variety, monsoon onset and altitude. Like the rest of AgroVaidya, no doses are given:
+# fertiliser and pesticide quantities must come from a soil test and the State Agricultural University schedule.
+checked: "December 2026"
+
+# Each state or union territory belongs to one region; sowing dates below are given per region.
+regions:
+  north: [Punjab, Haryana, Delhi, Chandigarh, Uttar Pradesh, Rajasthan]
+  hill: [Himachal Pradesh, Uttarakhand, Jammu and Kashmir, Ladakh]
+  east: [Bihar, Jharkhand, West Bengal, Odisha, Andaman and Nicobar Islands]
+  northeast: [Assam, Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland, Sikkim, Tripura]
+  central: [Madhya Pradesh, Chhattisgarh]
+  west: [Gujarat, Maharashtra, Goa, Dadra and Nagar Haveli and Daman and Diu]
+  south: [Andhra Pradesh, Telangana, Karnataka, Tamil Nadu, Kerala, Puducherry, Lakshadweep]
+
+seasons:
+  - {id: kharif, name: Kharif, months: "June – October", note: "Sown with the monsoon"}
+  - {id: rabi, name: Rabi, months: "October – March", note: "Sown after the monsoon, harvested in spring"}
+  - {id: zaid, name: Zaid, months: "March – June", note: "Short summer season, needs irrigation"}
+
+soils:
+  - {id: alluvial, name: Alluvial}
+  - {id: black, name: Black (regur)}
+  - {id: red, name: Red}
+  - {id: laterite, name: Laterite}
+  - {id: sandy, name: Sandy / desert}
+  - {id: loamy, name: Loamy}
+  - {id: clay, name: Clay}
+
+water_sources:
+  - {id: rainfed, name: Rain only, irrigated: false}
+  - {id: canal, name: Canal, irrigated: true}
+  - {id: tubewell, name: Tubewell / borewell, irrigated: true}
+  - {id: drip, name: Drip or sprinkler, irrigated: true}
+
+# key: id used across this file. library: crop key in diseases.yaml (null = no diseases in the library).
+# group: used for rotation advice. water: low / medium / high need. days: field duration from sowing or transplanting.
+# states: states where it is a main crop (every state in season_states too). season_states: where a crop is grown in
+#   that season, if not everywhere.
+# sow: date (month, day) of sowing or transplanting by season, then by region ("default" for the rest).
+# stages: day relative to sowing / transplanting (negative = before), kind (prep, sow, water, nutrient, weed,
+#   watch, harvest), what to do. Stages are spread out around these days in practice.
+crops:
+  - key: rice
+    name: Rice (paddy)
+    local: dhan
+    group: cereal
+    library: rice
+    msp: paddy
+    water: high
+    drip: false
+    days: [100, 130]
+    seasons: [kharif, rabi]
+    season_states:
+      rabi: [Andhra Pradesh, Telangana, Tamil Nadu, Karnataka, Odisha, West Bengal, Kerala, Puducherry]
+    soils: [alluvial, clay, loamy, black]
+    states: [West Bengal, Uttar Pradesh, Punjab, Odisha, Andhra Pradesh, Telangana, Chhattisgarh, Bihar, Tamil Nadu, Assam, Haryana, Madhya Pradesh, Karnataka, Jharkhand, Kerala, Puducherry, Goa, Maharashtra, Uttarakhand, Jammu and Kashmir, Tripura, Manipur, Meghalaya, Nagaland, Arunachal Pradesh, Mizoram, Sikkim, Dadra and Nagar Haveli and Daman and Diu, Andaman and Nicobar Islands]
+    sow:
+      kharif: {default: [7, 1], north: [6, 20], northeast: [6, 25]}
+      rabi: {default: [12, 15]}
+    stages:
+      - {day: -25, kind: sow, text: "Sow the nursery with treated seed of a variety recommended for your district"}
+      - {day: -7, kind: prep, text: "Puddle and level the main field"}
+      - {day: 0, kind: sow, text: "Transplant 2–3 seedlings per hill; apply the basal fertiliser from your soil test"}
+      - {day: 7, kind: water, text: "Keep 2–5 cm of standing water while plants establish; alternate wetting and drying saves water after that"}
+      - {day: 20, kind: weed, text: "First weeding, by hand, weeder or a recommended herbicide"}
+      - {day: 25, kind: nutrient, text: "First nitrogen top dressing at tillering"}
+      - {day: 30, kind: watch, text: "Watch for stem borer, leaf folder and blast; look at the base of plants for brown planthopper"}
+      - {day: 50, kind: nutrient, text: "Second nitrogen top dressing at panicle initiation"}
+      - {day: 65, kind: water, text: "Keep the field wet during flowering: this is the most water-sensitive stage"}
+      - {day: 70, kind: watch, text: "Watch for neck blast, sheath blight and bacterial leaf blight after flowering"}
+      - {day: 100, kind: water, text: "Drain the field 10–15 days before harvest"}
+      - {day: 115, kind: harvest, text: "Harvest when about 80% of the grains are straw-coloured; dry the grain before storage"}
+
+  - key: wheat
+    name: Wheat
+    local: gehun
+    group: cereal
+    library: wheat
+    msp: wheat
+    water: medium
+    drip: false
+    days: [120, 150]
+    seasons: [rabi]
+    soils: [alluvial, loamy, black, clay]
+    states: [Uttar Pradesh, Punjab, Haryana, Madhya Pradesh, Rajasthan, Bihar, Gujarat, Uttarakhand, Himachal Pradesh, Maharashtra, Jammu and Kashmir, Jharkhand, Delhi, Chandigarh]
+    sow:
+      rabi: {default: [11, 10], central: [11, 1], west: [11, 1], east: [11, 20], hill: [10, 25]}
+    stages:
+      - {day: -15, kind: prep, text: "Pre-sowing irrigation if the soil is dry, then prepare a fine seedbed"}
+      - {day: 0, kind: sow, text: "Sow treated seed in lines; apply the basal fertiliser from your soil test"}
+      - {day: 21, kind: water, text: "First irrigation at crown root initiation: the most important one"}
+      - {day: 25, kind: nutrient, text: "First nitrogen top dressing with the first irrigation"}
+      - {day: 30, kind: weed, text: "Control weeds such as Phalaris (gulli danda) within the recommended window"}
+      - {day: 45, kind: water, text: "Irrigate at tillering"}
+      - {day: 60, kind: watch, text: "Watch for yellow rust stripes on leaves in cool, humid weather, and for aphids"}
+      - {day: 65, kind: water, text: "Irrigate at jointing"}
+      - {day: 85, kind: water, text: "Irrigate at flowering; avoid irrigating in strong wind to prevent lodging"}
+      - {day: 105, kind: water, text: "Last irrigation at the milk stage"}
+      - {day: 135, kind: harvest, text: "Harvest when grains are hard and straw is dry; don't burn the residue"}
+
+  - key: maize
+    name: Maize
+    local: makka
+    group: cereal
+    library: maize
+    msp: maize
+    water: medium
+    drip: true
+    days: [90, 110]
+    seasons: [kharif, rabi]
+    season_states:
+      rabi: [Bihar, Andhra Pradesh, Telangana, Karnataka, Tamil Nadu, Maharashtra, West Bengal]
+    soils: [alluvial, loamy, red, black]
+    states: [Karnataka, Madhya Pradesh, Maharashtra, Telangana, Andhra Pradesh, Bihar, Rajasthan, Uttar Pradesh, Tamil Nadu, Gujarat, West Bengal, Jammu and Kashmir, Himachal Pradesh, Uttarakhand, Jharkhand, Meghalaya, Nagaland, Sikkim, Mizoram, Arunachal Pradesh]
+    sow:
+      kharif: {default: [6, 25], hill: [6, 1]}
+      rabi: {default: [10, 25], east: [11, 1]}
+    stages:
+      - {day: -7, kind: prep, text: "Prepare the field with good drainage: maize can't stand waterlogging"}
+      - {day: 0, kind: sow, text: "Sow treated seed of a recommended hybrid on ridges or in lines; basal fertiliser from your soil test"}
+      - {day: 7, kind: watch, text: "Scout the whorls for fall armyworm every week until tasseling"}
+      - {day: 15, kind: weed, text: "Thin to one plant per hill; first weeding"}
+      - {day: 30, kind: nutrient, text: "Nitrogen top dressing at knee height, then earth up"}
+      - {day: 50, kind: water, text: "Tasseling and silking: the crop must not be short of water now"}
+      - {day: 55, kind: watch, text: "Watch for leaf blight and stalk rot"}
+      - {day: 95, kind: harvest, text: "Harvest when husks turn dry and a black layer forms at the grain base"}
+
+  - key: cotton
+    name: Cotton
+    local: kapas
+    group: fibre
+    library: cotton
+    msp: cotton
+    water: medium
+    drip: true
+    days: [150, 180]
+    seasons: [kharif]
+    soils: [black, alluvial, red, loamy]
+    states: [Gujarat, Maharashtra, Telangana, Karnataka, Haryana, Punjab, Rajasthan, Madhya Pradesh, Andhra Pradesh, Tamil Nadu]
+    sow:
+      kharif: {default: [6, 15], north: [5, 1]}
+    stages:
+      - {day: -10, kind: prep, text: "Deep ploughing; destroy old cotton stalks and fallen bolls that carry pink bollworm"}
+      - {day: 0, kind: sow, text: "Sow a recommended Bt hybrid or variety with the refuge required; basal fertiliser from your soil test"}
+      - {day: 15, kind: weed, text: "Gap filling and thinning; first weeding"}
+      - {day: 30, kind: watch, text: "Watch for sucking pests: whitefly, jassids, thrips"}
+      - {day: 45, kind: nutrient, text: "Nitrogen top dressing at square formation"}
+      - {day: 50, kind: watch, text: "Put up pheromone traps for pink bollworm and check flowers for rosette flowers"}
+      - {day: 70, kind: water, text: "Flowering and boll formation: irrigate in dry spells, avoid waterlogging"}
+      - {day: 150, kind: harvest, text: "Pick open bolls in rounds; keep the cotton dry and clean"}
+      - {day: 180, kind: prep, text: "After the last picking, remove and destroy the stalks; don't leave the crop standing"}
+
+  - key: sugarcane
+    name: Sugarcane
+    local: ganna
+    group: cane
+    library: null
+    msp: null
+    water: high
+    drip: true
+    days: [300, 365]
+    seasons: [zaid, rabi]
+    soils: [alluvial, black, loamy, red]
+    states: [Uttar Pradesh, Maharashtra, Karnataka, Tamil Nadu, Bihar, Gujarat, Haryana, Punjab, Andhra Pradesh, Uttarakhand]
+    sow:
+      zaid: {default: [2, 20], south: [1, 20]}
+      rabi: {default: [10, 15]}
+    stages:
+      - {day: -15, kind: prep, text: "Deep ploughing and furrows; choose healthy setts from a disease-free nursery"}
+      - {day: 0, kind: sow, text: "Plant treated 2–3 bud setts in furrows; basal fertiliser from your soil test"}
+      - {day: 30, kind: weed, text: "Gap filling and first weeding; intercrop if planned"}
+      - {day: 45, kind: watch, text: "Watch for early shoot borer (dead hearts) in the first three months"}
+      - {day: 60, kind: nutrient, text: "Nitrogen top dressings, finished by about 90–120 days"}
+      - {day: 100, kind: weed, text: "Earthing up"}
+      - {day: 120, kind: water, text: "Grand growth phase: the crop needs the most water now"}
+      - {day: 150, kind: watch, text: "Watch for top borer and red rot (red, sour-smelling inside of the cane)"}
+      - {day: 180, kind: prep, text: "Propping and trash tying to prevent lodging"}
+      - {day: 320, kind: harvest, text: "Harvest at maturity, cutting close to the ground; send cane to the mill quickly"}
+
+  - key: tomato
+    name: Tomato
+    local: tamatar
+    group: solanaceae
+    library: tomato
+    msp: null
+    water: medium
+    drip: true
+    days: [110, 140]
+    seasons: [kharif, rabi, zaid]
+    soils: [loamy, red, alluvial, black]
+    states: [Andhra Pradesh, Madhya Pradesh, Karnataka, Odisha, Gujarat, West Bengal, Maharashtra, Tamil Nadu, Chhattisgarh, Bihar, Telangana, Uttar Pradesh, Himachal Pradesh]
+    sow:
+      kharif: {default: [7, 15], hill: [5, 1]}
+      rabi: {default: [11, 1], south: [10, 15]}
+      zaid: {default: [2, 15]}
+    stages:
+      - {day: -28, kind: sow, text: "Raise seedlings in raised or protected nursery beds with treated seed"}
+      - {day: 0, kind: sow, text: "Transplant 4–5 week old seedlings; basal fertiliser and organic manure from your soil test"}
+      - {day: 7, kind: watch, text: "Watch for whitefly: it spreads leaf curl virus. Use yellow sticky traps"}
+      - {day: 20, kind: weed, text: "Weeding and staking"}
+      - {day: 30, kind: nutrient, text: "First top dressing; mulch to save water"}
+      - {day: 40, kind: watch, text: "Watch for early and late blight, especially in humid or foggy weather"}
+      - {day: 45, kind: nutrient, text: "Second top dressing at flowering and fruit set"}
+      - {day: 55, kind: watch, text: "Check fruits for fruit borer holes; remove damaged fruit"}
+      - {day: 70, kind: harvest, text: "Start picking at the colour stage the market wants; continue every 3–4 days"}
+
+  - key: potato
+    name: Potato
+    local: aloo
+    group: solanaceae
+    library: potato
+    msp: null
+    water: medium
+    drip: true
+    days: [90, 120]
+    seasons: [rabi, zaid]
+    season_states:
+      zaid: [Himachal Pradesh, Uttarakhand, Jammu and Kashmir]
+    soils: [alluvial, loamy, sandy]
+    states: [Uttar Pradesh, West Bengal, Bihar, Gujarat, Madhya Pradesh, Punjab, Assam, Himachal Pradesh, Haryana, Uttarakhand, Jammu and Kashmir, Meghalaya]
+    sow:
+      rabi: {default: [10, 25], east: [11, 10], west: [11, 1]}
+      zaid: {default: [3, 15]}
+    stages:
+      - {day: -10, kind: prep, text: "Prepare a loose, deep seedbed; use certified, sprouted seed tubers"}
+      - {day: 0, kind: sow, text: "Plant treated seed tubers on ridges; basal fertiliser from your soil test"}
+      - {day: 10, kind: water, text: "Light, frequent irrigation; never let water cover the ridges"}
+      - {day: 28, kind: nutrient, text: "Nitrogen top dressing, then earth up to cover the tubers"}
+      - {day: 35, kind: water, text: "Stolon and tuber formation: keep the soil moist"}
+      - {day: 40, kind: watch, text: "Watch for late blight in cool, foggy weather; act at the first spots"}
+      - {day: 80, kind: harvest, text: "Cut the haulms 10–15 days before digging so the skin hardens"}
+      - {day: 95, kind: harvest, text: "Dig the tubers, cure them in shade, and sort before storage"}
+
+  - key: mustard
+    name: Rapeseed & mustard
+    local: sarson
+    group: oilseed
+    library: mustard
+    msp: mustard
+    water: low
+    drip: false
+    days: [120, 150]
+    seasons: [rabi]
+    soils: [alluvial, loamy, sandy]
+    states: [Rajasthan, Haryana, Madhya Pradesh, Uttar Pradesh, West Bengal, Gujarat, Punjab, Assam, Jharkhand, Bihar, Delhi]
+    sow:
+      rabi: {default: [10, 15], east: [10, 25], northeast: [10, 25]}
+    stages:
+      - {day: -7, kind: prep, text: "Prepare a fine seedbed; mustard seed is small and needs good soil contact"}
+      - {day: 0, kind: sow, text: "Sow treated seed in lines; basal fertiliser including sulphur from your soil test"}
+      - {day: 18, kind: weed, text: "Thin to keep good spacing; first weeding"}
+      - {day: 35, kind: water, text: "First irrigation at branching, if available"}
+      - {day: 50, kind: watch, text: "Watch for aphids on shoot tips in cloudy, cool weather, and for white rust"}
+      - {day: 70, kind: water, text: "Second irrigation at pod formation"}
+      - {day: 125, kind: harvest, text: "Harvest when about 75% of pods are yellow, before they shatter"}
+
+  - key: chickpea
+    name: Chickpea (gram)
+    local: chana
+    group: legume
+    library: null
+    msp: gram
+    water: low
+    drip: false
+    days: [100, 130]
+    seasons: [rabi]
+    soils: [black, loamy, alluvial, red]
+    states: [Madhya Pradesh, Maharashtra, Rajasthan, Karnataka, Uttar Pradesh, Andhra Pradesh, Gujarat, Telangana, Chhattisgarh]
+    sow:
+      rabi: {default: [10, 25], south: [10, 15], central: [10, 20]}
+    stages:
+      - {day: -7, kind: prep, text: "Use stored soil moisture; don't over-till"}
+      - {day: 0, kind: sow, text: "Sow seed treated with fungicide and Rhizobium culture; basal fertiliser from your soil test"}
+      - {day: 30, kind: weed, text: "Weeding; nipping the shoot tips encourages branching"}
+      - {day: 45, kind: watch, text: "Watch for wilt (drooping plants in patches)"}
+      - {day: 55, kind: watch, text: "Watch for pod borer at flowering; bird perches and pheromone traps help"}
+      - {day: 65, kind: water, text: "One light irrigation at pod filling if available; avoid heavy irrigation"}
+      - {day: 110, kind: harvest, text: "Harvest when plants and pods turn brown; dry before threshing"}
+
+  - key: soybean
+    name: Soybean
+    local: soyabean
+    group: legume
+    library: soybean
+    msp: soybean
+    water: medium
+    drip: false
+    days: [90, 110]
+    seasons: [kharif]
+    soils: [black, loamy, red]
+    states: [Madhya Pradesh, Maharashtra, Rajasthan, Karnataka, Telangana]
+    sow:
+      kharif: {default: [6, 25]}
+    stages:
+      - {day: -7, kind: prep, text: "Sow only after about 100 mm of monsoon rain; make drainage furrows"}
+      - {day: 0, kind: sow, text: "Sow seed treated with fungicide and Rhizobium culture; basal fertiliser from your soil test"}
+      - {day: 20, kind: weed, text: "Weeding in the first 30–45 days is critical"}
+      - {day: 30, kind: watch, text: "Watch for girdle beetle and leaf-eating caterpillars (semilooper)"}
+      - {day: 40, kind: watch, text: "Pull out plants with yellow mosaic; control whitefly"}
+      - {day: 60, kind: water, text: "Pod filling: protective irrigation in a long dry spell"}
+      - {day: 95, kind: harvest, text: "Harvest when most leaves have dropped and pods are dry"}
+
+  - key: groundnut
+    name: Groundnut
+    local: moongphali
+    group: legume
+    library: groundnut
+    msp: groundnut
+    water: low
+    drip: true
+    days: [100, 120]
+    seasons: [kharif, rabi]
+    season_states:
+      rabi: [Tamil Nadu, Andhra Pradesh, Telangana, Karnataka, Odisha, West Bengal, Gujarat, Maharashtra]
+    soils: [sandy, red, loamy, alluvial]
+    states: [Gujarat, Rajasthan, Tamil Nadu, Andhra Pradesh, Karnataka, Maharashtra, Telangana, Odisha, West Bengal]
+    sow:
+      kharif: {default: [6, 25]}
+      rabi: {default: [12, 15], south: [12, 1]}
+    stages:
+      - {day: -7, kind: prep, text: "Prepare a loose, well-drained seedbed so pegs can enter the soil"}
+      - {day: 0, kind: sow, text: "Sow treated kernels; basal fertiliser from your soil test"}
+      - {day: 20, kind: weed, text: "Weeding before flowering; don't disturb the soil after pegging starts"}
+      - {day: 40, kind: nutrient, text: "Apply gypsum at flowering and pegging for well-filled pods"}
+      - {day: 45, kind: water, text: "Pegging and pod formation: the crop must not be short of water"}
+      - {day: 50, kind: watch, text: "Watch for leaf spots (tikka) and leaf miner"}
+      - {day: 105, kind: harvest, text: "Harvest when the inside of the shell turns dark; dry pods well to avoid aflatoxin"}
+
+  - key: tur
+    name: Pigeon pea (tur / arhar)
+    local: arhar
+    group: legume
+    library: null
+    msp: tur
+    water: low
+    drip: false
+    days: [150, 200]
+    seasons: [kharif]
+    soils: [black, loamy, red, alluvial]
+    states: [Maharashtra, Karnataka, Madhya Pradesh, Uttar Pradesh, Gujarat, Telangana, Jharkhand, Andhra Pradesh]
+    sow:
+      kharif: {default: [6, 25]}
+    stages:
+      - {day: 0, kind: sow, text: "Sow treated seed on ridges, often as an intercrop with soybean, sorghum or cotton"}
+      - {day: 25, kind: weed, text: "Weeding; keep the field free of standing water"}
+      - {day: 40, kind: watch, text: "Watch for wilt and sterility mosaic"}
+      - {day: 100, kind: watch, text: "Flowering: watch for pod borer and pod fly"}
+      - {day: 110, kind: water, text: "Protective irrigation at flowering and pod filling if the soil is dry"}
+      - {day: 170, kind: harvest, text: "Harvest when about 80% of pods are brown"}
+
+  - key: moong
+    name: Green gram (moong)
+    local: moong
+    group: legume
+    library: null
+    msp: moong
+    water: low
+    drip: false
+    days: [60, 75]
+    seasons: [kharif, zaid]
+    soils: [loamy, sandy, alluvial, red]
+    states: [Rajasthan, Maharashtra, Karnataka, Madhya Pradesh, Odisha, Bihar, Punjab, Haryana, Uttar Pradesh]
+    sow:
+      kharif: {default: [7, 1]}
+      zaid: {default: [3, 25]}
+    stages:
+      - {day: 0, kind: sow, text: "Sow seed treated with Rhizobium culture; summer moong fits after wheat or mustard"}
+      - {day: 20, kind: weed, text: "One weeding"}
+      - {day: 25, kind: watch, text: "Pull out plants with yellow mosaic; control whitefly and thrips"}
+      - {day: 35, kind: water, text: "Summer crop: irrigate at flowering and pod filling"}
+      - {day: 60, kind: harvest, text: "Pick ripe pods in 2–3 rounds"}
+
+  - key: bajra
+    name: Pearl millet (bajra)
+    local: bajra
+    group: cereal
+    library: null
+    msp: bajra
+    water: low
+    drip: false
+    days: [75, 90]
+    seasons: [kharif]
+    soils: [sandy, loamy, alluvial, red]
+    states: [Rajasthan, Uttar Pradesh, Haryana, Gujarat, Madhya Pradesh, Maharashtra, Karnataka]
+    sow:
+      kharif: {default: [7, 1]}
+    stages:
+      - {day: 0, kind: sow, text: "Sow treated seed with the first good monsoon rain"}
+      - {day: 15, kind: weed, text: "Thin and gap fill; first weeding"}
+      - {day: 25, kind: nutrient, text: "Nitrogen top dressing when the soil is moist"}
+      - {day: 30, kind: watch, text: "Pull out plants with downy mildew (green ear)"}
+      - {day: 55, kind: watch, text: "Watch earheads for ergot (sticky honeydew)"}
+      - {day: 80, kind: harvest, text: "Harvest earheads when grains are hard"}
+
+  - key: onion
+    name: Onion
+    local: pyaz
+    group: allium
+    library: onion
+    msp: null
+    water: medium
+    drip: true
+    days: [110, 130]
+    seasons: [rabi, kharif]
+    season_states:
+      kharif: [Maharashtra, Karnataka, Andhra Pradesh, Telangana, Gujarat, Madhya Pradesh, Rajasthan]
+    soils: [loamy, alluvial, black, red]
+    states: [Maharashtra, Madhya Pradesh, Karnataka, Gujarat, Rajasthan, Bihar, Andhra Pradesh, Telangana]
+    sow:
+      rabi: {default: [12, 20], south: [12, 1]}
+      kharif: {default: [8, 1]}
+    stages:
+      - {day: -45, kind: sow, text: "Raise seedlings on raised nursery beds with treated seed"}
+      - {day: 0, kind: sow, text: "Transplant 6–7 week old seedlings; basal fertiliser from your soil test"}
+      - {day: 20, kind: weed, text: "Weeding; onion competes poorly with weeds"}
+      - {day: 30, kind: nutrient, text: "Nitrogen top dressing; finish it by about 60 days"}
+      - {day: 40, kind: watch, text: "Watch for thrips and purple blotch"}
+      - {day: 60, kind: water, text: "Bulb development: keep irrigation regular"}
+      - {day: 100, kind: water, text: "Stop irrigating 10–15 days before harvest"}
+      - {day: 115, kind: harvest, text: "Harvest when tops fall over; cure bulbs in shade before storage"}
+
+# Minimum Support Prices, Rs per quintal, set by the Government of India on CACP recommendations.
+# Kharif 2026-27: Cabinet decision of 13 May 2026. Paddy, jowar hybrid, bajra, tur, sunflower and cotton are as
+#   published; the rest are the 2025-26 MSP plus the published increase.
+# Rabi 2027-28: Cabinet decision of 30 September 2026.
+msp:
+  - season: Kharif 2026-27
+    announced: "13 May 2026"
+    source: "https://www.newsonair.gov.in/cabinet-approves-msp-for-kharif-crops-for-2026-27-season/"
+    prices:
+      - {key: paddy, name: Paddy (common), price: 2441, rise: 72}
+      - {key: paddy_a, name: Paddy (grade A), price: 2461, rise: 72}
+      - {key: jowar, name: Jowar (hybrid), price: 4023, rise: 324}
+      - {key: bajra, name: Bajra, price: 2900, rise: 125}
+      - {key: ragi, name: Ragi, price: 5205, rise: 319}
+      - {key: maize, name: Maize, price: 2410, rise: 10}
+      - {key: tur, name: Tur (arhar), price: 8450, rise: 450}
+      - {key: moong, name: Moong, price: 8780, rise: 12}
+      - {key: urad, name: Urad, price: 8200, rise: 400}
+      - {key: groundnut, name: Groundnut, price: 7517, rise: 254}
+      - {key: sunflower, name: Sunflower seed, price: 8343, rise: 622}
+      - {key: soybean, name: Soybean (yellow), price: 5708, rise: 380}
+      - {key: sesamum, name: Sesamum, price: 10346, rise: 500}
+      - {key: nigerseed, name: Nigerseed, price: 10052, rise: 515}
+      - {key: cotton, name: Cotton (medium staple), price: 8267, rise: 557}
+      - {key: cotton_long, name: Cotton (long staple), price: 8667, rise: 557}
+  - season: Rabi 2027-28
+    announced: "30 September 2026"
+    source: "https://newsonair.gov.in/union-cabinet-hikes-minimum-support-prices-for-rabi-crops-for-2027-28-marketing-season/"
+    prices:
+      - {key: wheat, name: Wheat, price: 2610, rise: 25}
+      - {key: barley, name: Barley, price: 2286, rise: 136}
+      - {key: gram, name: Gram (chana), price: 5958, rise: 83}
+      - {key: masoor, name: Lentil (masoor), price: 7390, rise: 390}
+      - {key: mustard, name: Rapeseed & mustard, price: 6613, rise: 413}
+      - {key: safflower, name: Safflower, price: 7215, rise: 675}
+
+# Central government schemes. Benefits and rules change: the official site is the authority.
+# need: income, insurance, credit, irrigation, selling, soil, pension.
+schemes:
+  - name: PM-KISAN
+    need: income
+    what: "Rs 6,000 a year, paid into your bank account in three instalments of Rs 2,000."
+    who: "Landholding farmer families. Income-tax payers, institutional landholders and some professionals and pensioners are excluded."
+    how: "Register at pmkisan.gov.in (Farmers Corner), at a Common Service Centre or through your village revenue official. e-KYC and an Aadhaar-linked bank account are required."
+    url: "https://pmkisan.gov.in"
+    helpline: "155261 or 1800-115-526"
+  - name: Pradhan Mantri Fasal Bima Yojana (PMFBY)
+    need: insurance
+    what: "Crop insurance against loss from drought, flood, pests, diseases and other natural causes. You pay at most 2% of the sum insured for kharif food and oilseed crops, 1.5% for rabi, and 5% for commercial and horticultural crops."
+    who: "All farmers, including tenants and sharecroppers. Voluntary."
+    how: "Enrol through your bank, a Common Service Centre, the insurance company or pmfby.gov.in before the cut-off date of the season. Report crop loss within 72 hours."
+    url: "https://pmfby.gov.in"
+    helpline: "14447"
+  - name: Kisan Credit Card (KCC)
+    need: credit
+    what: "Short-term credit for crop costs, also for animal husbandry and fisheries, at a subsidised rate of interest, lower still if you repay on time."
+    who: "Farmers, including tenant farmers, sharecroppers and self-help groups."
+    how: "Apply at any commercial, cooperative or regional rural bank. Ask the bank for the current interest rate and limit."
+    url: null
+    helpline: "Your bank branch"
+  - name: Soil Health Card
+    need: soil
+    what: "Free testing of your soil, with a card showing its nutrients and the fertiliser it needs. The doses in your crop calendar should come from this."
+    who: "All farmers."
+    how: "Ask your agriculture department office or KVK for sample collection, or see soilhealth.dac.gov.in."
+    url: "https://soilhealth.dac.gov.in"
+    helpline: "Kisan Call Centre 1800-180-1551"
+  - name: Per Drop More Crop (PMKSY)
+    need: irrigation
+    what: "Subsidy on drip and sprinkler systems: 55% of the cost for small and marginal farmers and 45% for others. Some states add more."
+    who: "All farmers with a water source."
+    how: "Apply through your state agriculture or horticulture department portal and use a registered supplier."
+    url: "https://pdmc.da.gov.in"
+    helpline: "State agriculture or horticulture department"
+  - name: PM-KUSUM
+    need: irrigation
+    what: "Support for standalone solar pumps and for solarising grid-connected pumps; the central and state governments pay a large share of the cost."
+    who: "Individual farmers, groups, cooperatives and panchayats."
+    how: "Apply through your state's nodal agency (usually the renewable energy agency). Beware of fake websites asking for registration fees."
+    url: "https://pmkusum.mnre.gov.in"
+    helpline: null
+  - name: Selling at MSP
+    need: selling
+    what: "Government agencies buy many crops at the Minimum Support Price at procurement centres."
+    who: "Farmers growing a crop that is procured in their state."
+    how: "Register on your state's procurement portal before harvest, with land records and bank details."
+    url: "https://cacp.da.gov.in"
+    helpline: "State food or agriculture department"
+  - name: e-NAM
+    need: selling
+    what: "An online trading platform linking mandis, so buyers from other markets can bid for your produce."
+    who: "Farmers selling at an e-NAM linked mandi."
+    how: "Register at enam.gov.in or at the mandi with your bank details."
+    url: "https://enam.gov.in"
+    helpline: null
+  - name: Agmarknet mandi prices
+    need: selling
+    what: "Daily arrival and price data from mandis across India, to compare markets before you sell."
+    who: "Anyone."
+    how: "Search by state, mandi and crop at agmarknet.gov.in."
+    url: "https://agmarknet.gov.in"
+    helpline: null
+  - name: PM Kisan Maan Dhan Yojana
+    need: pension
+    what: "A pension of Rs 3,000 a month from age 60. You pay a small monthly amount by age, and the government matches it."
+    who: "Small and marginal farmers aged 18 to 40."
+    how: "Enrol at a Common Service Centre or at maandhan.in."
+    url: "https://maandhan.in"
+    helpline: null

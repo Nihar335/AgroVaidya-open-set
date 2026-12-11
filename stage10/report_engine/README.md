@@ -1,4 +1,4 @@
-# AgroVaidya report engine (Stage 10, Milestone 3)
+# AgroVaidya Voice report engine (Stage 10, Milestone 3)
 
 **Status:** this is a deterministic, template-based engine that builds structured `plant_health_report` objects. It has no user interface, PDF output, LLM or new model. **No output is expert-reviewed**, and nothing it produces is a diagnosis.
 

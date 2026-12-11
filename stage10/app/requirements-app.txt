@@ -1,4 +1,4 @@
-# AgroVaidya Milestone 5 app: Python packages it uses (all were already installed in the project environment;
+# AgroVaidya Voice Milestone 5 app: Python packages it uses (all were already installed in the project environment;
 # nothing new was downloaded). Versions as verified on 2026-10-15. The root requirements.txt (Stages 1-9) is unchanged.
 Flask==3.0.2
 Werkzeug==3.0.1

@@ -179,3 +179,11 @@ if __name__ == "__main__":
     print(f"symptoms={len(kb.symptoms)} diseases={len(kb.diseases)} (image-trained {len(kb.model_classes)}) "
           f"tests={len(kb.tests)} plants={len(kb.plants)} states={len(kb.states)}")
     print("\n".join(errs) if errs else "validation PASS")
+
+
+@lru_cache(maxsize=1)
+def load_farm() -> dict:
+    """Crop advisor, farm calendar and market & schemes data (farm.yaml), with the state-wise contacts."""
+    data = _load("farm.yaml")
+    data["resources"] = _load("state_resources.yaml")
+    return data

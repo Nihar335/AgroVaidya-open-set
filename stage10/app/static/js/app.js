@@ -1,4 +1,4 @@
-// AgroVaidya farmer-facing web app (Milestone 5). Views only: every decision is made by the local server.
+// AgroVaidya Voice farmer-facing web app (Milestone 5). Views only: every decision is made by the local server.
 import { api, ApiFailure, friendlyError } from "./api.js";
 import { createI18n, pick } from "./i18n.js";
 import { createCameraSession, precheckFile, voiceStep } from "./media.js";
@@ -130,7 +130,7 @@ function langDraftNotice() {
   return st.lang !== "en" && !st.verified ? notice("warn", t("lang.draft_notice")) : null;
 }
 
-// ---- listening: local engines only. English/Hindi use the offline AgroVaidya voice; other languages use a voice
+// ---- listening: local engines only. English/Hindi use the offline AgroVaidya Voice speech; other languages use a voice
 // installed on this computer (speechSynthesis voices with localService = true). Network ("online") voices are never used.
 function localVoice(code) {
   const vs = (globalThis.speechSynthesis && speechSynthesis.getVoices()) || [];
@@ -1070,7 +1070,7 @@ export async function boot() {
   } catch (e) {
     I = createI18n({ en: { strings: {} } });
     root.replaceChildren(h("main", { id: "main" }, h("div", { class: "container" }, viewError(e instanceof ApiFailure && e.code === "network" ?
-      "Cannot reach the AgroVaidya service on this computer. Check that it is running and try again." : "AgroVaidya could not start. Please reload the page."))));
+      "Cannot reach the AgroVaidya Voice service on this computer. Check that it is running and try again." : "AgroVaidya Voice could not start. Please reload the page."))));
     return false;
   }
   document.documentElement.lang = "en";

@@ -1,4 +1,4 @@
-# AgroVaidya Plant Health Intelligence — Stage 10 extension configuration.
+# AgroVaidya Voice Plant Health Intelligence — Stage 10 extension configuration.
 # The root config.yaml is FROZEN (Stages 1-9) and must not be edited; every Stage-10 setting lives here.
 # No secrets in this file: API keys (if an optional LLM provider is ever enabled) come from environment variables.
 version: 1

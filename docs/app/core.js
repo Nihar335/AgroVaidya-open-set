@@ -1,4 +1,4 @@
-/* LeafScan browser version: knowledge base, decision rule and report.
+/* AgroVaidya browser version: knowledge base, decision rule and report.
  *
  * A direct port of stage11/kb.py, stage11/decision.py, stage11/weather.py and the logic in stage11/engine.py.
  * webapp/tests compares it against the Python code, so change both together.

@@ -284,7 +284,7 @@ def test_ui_strings_for_marking_and_voice_exist():
     grid = re.search(r"GRID = \[(.*?)\]", js).group(1)
     for g in re.findall(r'"([a-z-]+)"', grid):
         assert f"mark.grid.{g}" in en
-    assert "not checked by AgroVaidya" in en["mark.label"]
+    assert "not checked by AgroVaidya Voice" in en["mark.label"]
 
 
 def test_original_photo_is_preserved_and_marks_stay_out_of_prediction(monkeypatch):

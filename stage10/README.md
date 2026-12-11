@@ -1,4 +1,4 @@
-# AgroVaidya Plant Health Intelligence — Stage 10 extension
+# AgroVaidya Voice Plant Health Intelligence — Stage 10 extension
 
 This is a new extension built on the frozen research project (Stages 1–9). It is **not** part of the original nine experimental stages, and the research results are unchanged. Everything Stage 10 adds lives in `stage10/`, apart from future Stage-10 scripts and apps, which will carry "stage10" or "agrovaidya" in their names.
 

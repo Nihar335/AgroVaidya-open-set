@@ -1,5 +1,5 @@
 // Voice input/output in the browser. Recording happens only after a user press; audio is captured as 16 kHz mono WAV
-// in memory, sent ONLY to this computer's AgroVaidya service, and every buffer, track and audio context is released
+// in memory, sent ONLY to this computer's AgroVaidya Voice service, and every buffer, track and audio context is released
 // when recording stops or is cancelled. No browser speech service is used (no SpeechRecognition / speechSynthesis).
 
 export const TARGET_RATE = 16000;

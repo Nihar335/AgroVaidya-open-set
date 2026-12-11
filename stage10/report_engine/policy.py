@@ -1,4 +1,4 @@
-"""Treatment and regional-safety policy for AgroVaidya reports (all reports are Indian: region.country == "IN").
+"""Treatment and regional-safety policy for AgroVaidya Voice reports (all reports are Indian: region.country == "IN").
 
 Rules (Milestone 3 brief, section 5):
   * Chemical AND biological control records are WITHHELD from actionable advice unless a registration-verification entry

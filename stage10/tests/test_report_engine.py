@@ -301,7 +301,7 @@ def test_plant_outside_knowledge_base():
                        reported_features={"FEAT-YELLOW-HALO": True, "FEAT-CONCENTRIC-RINGS": True})).report
     assert r["report_type"] == "out_of_model_scope" and r["candidate_diagnoses"] == []
     assert all(v["value"] is None for v in r["plant_identity"]["taxonomy"].values())
-    assert r["insufficient_evidence_statement"]["en"].startswith("This plant is not in the AgroVaidya knowledge base")
+    assert r["insufficient_evidence_statement"]["en"].startswith("This plant is not in the AgroVaidya Voice knowledge base")
     assert not r["treatment_guidance"] and r["evidence_sources"] == []
     assert any(x["subcategory"] == "consult_expert" for x in r["immediate_actions"])
 

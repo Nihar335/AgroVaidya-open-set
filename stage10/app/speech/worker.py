@@ -23,7 +23,7 @@ from pathlib import Path
 # ---------------------------------------------------------------------------------------------- no network, ever
 class _NoNetwork(socket.socket):
     def connect(self, *a, **k):                                   # noqa: D401
-        raise PermissionError("network access is disabled in the AgroVaidya speech worker")
+        raise PermissionError("network access is disabled in the AgroVaidya Voice speech worker")
 
     connect_ex = connect
 

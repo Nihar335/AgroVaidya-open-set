@@ -97,7 +97,7 @@ def write() -> None:
     bad = protected_diffs()
     if bad:
         raise SystemExit(f"REFUSING to write: protected Stage-9 files changed {bad}. Investigate; do not absorb the change.")
-    man = {"description": "Stage-10 (AgroVaidya) asset manifest. The Stage 1-9 inventory results/final/final_state_inventory.json "
+    man = {"description": "Stage-10 (AgroVaidya Voice) asset manifest. The Stage 1-9 inventory results/final/final_state_inventory.json "
                           "remains authoritative for the frozen research artifacts.",
            "updated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "protected_stage9_files": PROTECTED_STAGE9, "stage10_files": stage10_files(), "dependencies": dependencies()}

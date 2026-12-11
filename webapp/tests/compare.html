@@ -1,6 +1,6 @@
 <!doctype html>
 <meta charset="utf-8">
-<title>LeafScan browser check</title>
+<title>AgroVaidya browser check</title>
 <!-- Runs the real browser pipeline on photos listed in baseline.json and compares with the Python results. -->
 <script src="app/api.js"></script>
 <body>
@@ -16,7 +16,7 @@
     try {
       const blob = await (await fetch("photos/" + b.file)).blob();
       const t0 = performance.now();
-      const { result, logits, symptoms } = await window.LeafScanTest.call("diagnose", { blob, plant: b.plant, state: "Karnataka", place: "", skipWeather: true });
+      const { result, logits, symptoms } = await window.AgroVaidyaTest.call("diagnose", { blob, plant: b.plant, state: "Karnataka", place: "", skipWeather: true });
       R.times.push(Math.round(performance.now() - t0));
       const logitDiff = Math.max(...logits.map((v, i) => Math.abs(v - b.logits[i])));
       R.maxLogitDiff = Math.max(R.maxLogitDiff, logitDiff);

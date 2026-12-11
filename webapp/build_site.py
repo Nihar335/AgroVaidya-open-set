@@ -1,4 +1,4 @@
-"""Build the static LeafScan site for GitHub Pages into docs/.
+"""Build the static AgroVaidya site for GitHub Pages into docs/.
 
 Run:  python -P webapp/build_site.py <model.onnx> <folder holding the onnxruntime-web dist files>
 
@@ -27,10 +27,10 @@ DATA = ROOT / "stage11" / "data"
 VENDOR_FILES = ["ort.wasm.min.js", "ort-wasm-simd-threaded.wasm", "ort-wasm-simd-threaded.mjs"]
 # Text that only makes sense for the local server version of the page.
 SITE_TEXT = [
-    ("<b>Can't reach the LeafScan server.</b> The state list and plant suggestions come from it.\n"
+    ("<b>Can't reach the AgroVaidya server.</b> The state list and plant suggestions come from it.\n"
      "      Start it with <code>python -m stage11.server</code> and open <a href=\"http://localhost:8770\">http://localhost:8770</a>.\n"
      "      Opening <code>index.html</code> directly from disk won't work.",
-     "<b>LeafScan's data didn't load.</b> Please check your connection and try again."),
+     "<b>AgroVaidya's data didn't load.</b> Please check your connection and try again."),
     ("Held-out test sets, each scored once (stage11/results/EVALUATION.md).", "Held-out test sets, each scored once."),
     ("Validation photos only (stage11/results/VAL_THRESHOLD_EVALUATION.md).", "Validation photos only."),
 ]
@@ -48,7 +48,7 @@ def kb_data() -> dict:
     return {
         "symptoms": load("symptoms.yaml"), "diseases": load("diseases.yaml"),
         "tests": {t["id"]: t for t in load("diagnostic_tests.yaml")}, "plants": load("plants.yaml"),
-        "states": load("india_states.yaml"), "solutions": load("solutions.yaml"), "resources": load("state_resources.yaml"),
+        "states": load("india_states.yaml"), "solutions": load("solutions.yaml"), "resources": load("state_resources.yaml"), "farm": load("farm.yaml"),
         "calibration": {k: cal[k] for k in ("temperature", "beta", "m0")}, "threshold": THRESHOLD,
         "checkpoint_epoch": ckpt["epoch"], "field_eval": ev.get("per_crop", {}), "jet": jet.flatten().tolist(),
     }

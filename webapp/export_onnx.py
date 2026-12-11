@@ -1,4 +1,4 @@
-"""Export the LeafScan model for the browser version.
+"""Export the AgroVaidya model for the browser version.
 
 Run:  python -P webapp/export_onnx.py <output.onnx>        (needs: onnx)
 

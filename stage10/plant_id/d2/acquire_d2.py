@@ -39,7 +39,7 @@ STORE = ROOT / "stage10_local" / "d2_internal_nc_eval"
 REVERIFY = STORE / "reverify_cache"
 ACQ_FIELDS = P.FIELDS + ["stored_path", "stored_sha256", "original_sha256", "original_md5", "width", "height", "dhash",
                          "licence_verified_utc", "screen_decision", "screen_caveat"]
-NOTICE = """INTERNAL, NON-COMMERCIAL RESEARCH EVALUATION ONLY (AgroVaidya Stage 10, Milestone 4, protocol v2).
+NOTICE = """INTERNAL, NON-COMMERCIAL RESEARCH EVALUATION ONLY (AgroVaidya Voice Stage 10, Milestone 4, protocol v2).
 Most images here are licensed CC BY-NC 4.0 by their photographers (see manifests/d2_acquired.csv for the licence,
 creator, observation URL and GBIF ID of every file). Do NOT redistribute, publish, include in any public dataset, use to
 train or fine-tune any model, or use in any deployed or commercial product. Keep separate from any public or commercially

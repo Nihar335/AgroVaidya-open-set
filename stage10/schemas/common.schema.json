@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://agrovaidya.invalid/stage10/schemas/common.schema.json",
-  "title": "AgroVaidya Stage 10 — shared definitions",
+  "title": "AgroVaidya Voice Stage 10 — shared definitions",
   "$defs": {
     "evidence_status": {
       "description": "observed = directly visible in the image or explicitly reported by the user; inferred = supported interpretation; unverified = needs more evidence; not_assessable = cannot be determined from the available information.",

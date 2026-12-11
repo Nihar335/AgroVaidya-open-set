@@ -16,7 +16,7 @@ import io
 MAX_MARKS = 10
 MIN_BOX = 0.01           # boxes smaller than 1% of a side are treated as taps
 MAX_RADIUS = 0.5
-LABEL = "Marked by you - not checked by AgroVaidya. This mark does not change the assessment."
+LABEL = "Marked by you - not checked by AgroVaidya Voice. This mark does not change the assessment."
 SHAPES = ("circle", "box")
 
 

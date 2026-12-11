@@ -95,7 +95,7 @@ def build() -> tuple[dict, list[str]]:
 
     allrows = man["dev"] + man["test"]
     summary = {
-        "dataset": "AgroVaidya M4 D2 look-alike + C1 coconut/areca internal non-commercial evaluation set",
+        "dataset": "AgroVaidya Voice M4 D2 look-alike + C1 coconut/areca internal non-commercial evaluation set",
         "verification": "PASS" if not err else "FAIL",
         "errors": err,
         "hashes": {"seal_sha256": sha(Q.SEAL), "protocol_v2_lock_sha256": seal["protocol_v2_lock_sha256"],

@@ -3,7 +3,7 @@
   python -m stage10.app.illustrations            # (re)write static/illustrations/illustrations.json
   python -m stage10.app.illustrations --check    # validate files, hashes, licence records, alt text, questions
 
-Every diagram is an ORIGINAL, simplified schematic created for AgroVaidya in this repository (plain SVG shapes; no
+Every diagram is an ORIGINAL, simplified schematic created for AgroVaidya Voice in this repository (plain SVG shapes; no
 third-party images, fonts or traced material). They illustrate the wording of a question, never a diagnosis, and are
 shown with the caption "Diagram - simplified, not a photo of your plant".
 """
@@ -23,8 +23,8 @@ QUESTIONS = {"Q-CONCENTRIC-RINGS": "q-concentric-rings.svg", "Q-YELLOW-HALO": "q
              "Q-UNDERSIDE-GROWTH": "q-underside-growth.svg", "Q-BLACK-SPECKS": "q-black-specks.svg", "Q-LEAF-AGE": "q-leaf-age.svg",
              "Q-INTERVEINAL": "q-interveinal.svg", "Q-FRUIT": "q-fruit.svg", "Q-WEBBING-BRONZING": "q-webbing-bronzing.svg"}
 LICENCE = {"type": "project-original",
-           "statement": "Original schematic created for the AgroVaidya project on 2026-10-15 from basic SVG shapes; contains no "
-                        "third-party material. Rights held by the project owner; distributed only as part of AgroVaidya.",
+           "statement": "Original schematic created for the AgroVaidya Voice project on 2026-10-15 from basic SVG shapes; contains no "
+                        "third-party material. Rights held by the project owner; distributed only as part of AgroVaidya Voice.",
            "third_party_material": False}
 CAPTION = "Diagram - simplified, not a photo of your plant. Real symptoms vary."
 
@@ -39,7 +39,7 @@ def build() -> dict:
         t = (DIR / f).read_text(encoding="utf-8")
         alt = re.search(r"<title>(.*?)</title>", t).group(1)
         items.append({"question_id": q, "file": f, "alt": alt, "caption": CAPTION, "sha256": sha(DIR / f), "licence": LICENCE,
-                      "created": "2026-10-15", "author": "AgroVaidya project (generated in-repository)",
+                      "created": "2026-10-15", "author": "AgroVaidya Voice project (generated in-repository)",
                       "accuracy_review": "pending: no plant-health expert has reviewed the diagrams (M8-09)"})
     return {"note": "Question diagrams; the questions without a diagram are answered by text, tap or voice.", "items": items}
 

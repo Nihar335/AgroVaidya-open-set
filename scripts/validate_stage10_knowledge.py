@@ -1,4 +1,4 @@
-"""Stage 10 — validate the AgroVaidya knowledge base and its coverage registry (read-only).
+"""Stage 10 — validate the AgroVaidya Voice knowledge base and its coverage registry (read-only).
 
   python -P scripts/validate_stage10_knowledge.py
 

@@ -1,4 +1,4 @@
-# AgroVaidya knowledge base — seed v0.1.0 (Stage 10, Milestone 2)
+# AgroVaidya Voice knowledge base — seed v0.1.0 (Stage 10, Milestone 2)
 
 **Status:** this is a small seed knowledge base whose claims have been checked against their sources. **Nothing in it is expert-reviewed** and it is not production-ready.
 
